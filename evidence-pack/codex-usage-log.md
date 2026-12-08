@@ -53,10 +53,83 @@ the project development lifecycle.
 - **Correction:** Added the model selection and reasoning effort manually because Codex could not identify its exact configuration.
 - **Decision:** Adopt Verified Regression Proof as the proposed flagship feature, subject to validation.
 - **Final status:** Research foundation accepted. Stage 1 validation remains pending.
-- **Related Git commit:** Pending.
+- **Related Git commit:** d547e4e
 
 #### Screenshot Evidence
 
 - [Original prompt](screenshots/FP-001-prompt.png)
 - [Execution result](screenshots/FP-001-execution-result.png)
 - [Files created](screenshots/FP-001-files-created.png)
+- [First Git commit](screenshots/FP-001-git-commit.png)
+
+### FP-002 · Understand · 7 December 2026
+
+- **Prompt summary.** Validate the real-world problem using public browser bug reports, verify competitor overlap, critique the flagship feature and solo-developer scope against a provisional rubric, create four research documents, and update this evidence pack. Stop at owner review in Understand.
+- **Model selected:** GPT-6.2 Sol.
+- **Planned reasoning effort:** High.
+- **Actual reasoning effort:** Medium.
+- **Deviation:** The project owner did not change the
+  reasoning effort before executing the prompt.
+- **Execution duration:** 6 minutes and 18 seconds.
+- **Corrective action:** Verify the model and reasoning
+  configuration before executing future sessions.
+- **Decision:** Retain the research output and evaluate
+  its quality before considering another execution.
+- **Codex capabilities used.** Local file and Git inspection, public web searches, direct reads of issue threads, pull requests, documentation and published source, targeted text searches on source pages, evidence synthesis and focused Markdown edits.
+- **Commands and operations.** `Get-Content` read the attachment, `AGENTS.md`, the four FP-001 documents and both evidence logs. `rg --files --hidden -g '!.git/**'` listed repository files. `Get-Item`, `git status --short --untracked-files=all`, `git diff --numstat` and `git log -1 --oneline` checked the file and Git baseline. Web search, open, find and link navigation inspected public evidence. Markdown changes used `apply_patch`.
+- **Files created.** [Real-world bug analysis](../docs/01-understand/real-world-bug-analysis.md), [competitor capability matrix](../docs/01-understand/competitor-capability-matrix.md), [differentiation analysis](../docs/01-understand/differentiation-analysis.md) and [Stage 1 validation report](../docs/01-understand/stage-1-validation-report.md).
+- **Files modified.** This Codex usage log and the [decision log](decision-log.md). The FP-001 post-session human edits and existing workspace changes were preserved.
+- **Sources accessed.** The report catalog links the original GitHub issues from MUI, Ant Design, Immich, Gutenberg, Element Plus and Excalidraw and the accessible linked fix evidence. The capability matrix links primary sources for Simular, Playwright, Jam, Sentry, Argus, BrowserStack, SWT-Bench and ReBug.
+- **Actual findings.** The 12 reports include cases where missing steps or environment differences affected reproduction and cases with detailed starting information. Argus publishes a fixture test for a symptom-specific failure and a rerun of the same export after the fix. Simular documents ticket-driven browser reproduction and after-fix replay. These findings weaken a feature-level novelty claim.
+- **Errors and access limits.** The direct MUI #47912 Files changed page was unavailable in the web tool, so the linked merged fix was recorded and matching regression-test coverage stayed unverified. The version-pinned Argus PyPI page and a relative test-source link from PyPI were unavailable on direct open. The current package page, project repository and direct GitHub test source were accessible. No external app, product trial, old build or user interview was run. The event name and official rulebook were unavailable in the brief.
+- **Important decisions proposed.** Conditional go within Understand. Compare the narrow report-to-reviewed-test workflow against Argus and manual Playwright, and require evidence of a meaningful gap before advancing. Record proposed decisions in the linked log.
+- **Verification performed.** Checked issue identities, publication dates and key claims against public sources, reviewed the Argus test logic without executing it, and checked the deliverables for local links, required coverage and whitespace.
+#### Post-session Human Review
+
+- **Review status:** Completed.
+- **Review method:** ChatGPT-assisted critical document review.
+- **Documentation assessment:** 36.5/40 (unofficial).
+- **Key finding:** Significant competitive overlap with Argus and Simular.
+- **Decision:** Retain FailProof AI but refine its differentiation.
+- **Limitation:** No hands-on competitor comparison was performed.
+- **Git commit:** Pending.
+
+### FP-003 · Understand · 8 December 2026
+
+- **Prompt summary.** Review six features under Proof Before Confirmation. Define a minimal symptom specification and evidence package, propose clarification and approval rules, design an unexecuted four-case comparison, and recommend a solo-developer MVP. The owner approved continuing with FailProof AI within Understand while prioritizing meaningful originality.
+- **Model and reasoning effort reported by the project owner.** GPT-6.2 Sol, High. The FP-003 brief is the source for these session settings. Independent runtime confirmation is pending. Sol fits a documentation and source-synthesis task. High effort was appropriate for weighing close precedents and checking whether the proposed verdict rules distinguish similar failure modes. This session did not compare reasoning levels.
+- **Codex capabilities used.** Repository inspection, web search and direct primary-source review, critical comparison, experimental design, Markdown editing and documentation checks.
+- **Commands and operations.** Used `rg --files` and UTF-8 PowerShell reads to inspect `AGENTS.md`, all eight prior Understand documents and both evidence logs. Used `git status`, `git diff` and `Get-Command` to inspect workspace changes and the current shell's Argus command availability. Used web search, direct opens, link navigation and text finds. Made focused Markdown edits with `apply_patch`.
+- **Primary sources reviewed.** [Argus package](https://pypi.org/project/argus-testing/), [usage guide](https://github.com/chriswu727/argus/blob/main/docs/usage.md), [agent protocol](https://github.com/chriswu727/argus/blob/main/docs/agent-protocol.md) and [published test](https://github.com/chriswu727/argus/blob/main/tests/test_export_test.py). Also reviewed [Simular's ticket workflow](https://platform.simular.ai/use-cases/reproduce-bug-report) and [routines](https://academy.simular.ai/guides/routines), [Playwright Test Agents](https://playwright.dev/docs/test-agents), [SWT-Bench](https://arxiv.org/abs/2406.12952), [ReBug](https://arxiv.org/html/2608.03598v1), and the test-oracle, failure-taxonomy, reporting and provenance sources linked in the concept documents.
+- **Findings and correction.** Argus documents a CI gate and a retained regression history. The FP-002 matrix left CI integration uncertain while describing the packaged two-build workflow as unverified. FP-003 confirms a documented CI gate for supported built-in checks. The public export fixture test confirms the intended same-file comparison in source. A customer workflow with distinct deployed builds and recorded human approval remains unverified. ReBug's current-deployment evaluation and historical replay support different claims. The proposed advantage now rests on resolving a material ambiguity and making the ensuing approval and verdict quicker to check.
+- **Access and research limits.** Two Argus guide links resolved incorrectly from PyPI. Direct GitHub opens recovered both pages. No Argus connector surfaced in the current tool list, and `argus-mcp` and `argus-regression` were absent from the current shell's command path. No runtime, build, user interview, comparative timing, CI result or competition rulebook was verified. The four-case plan and all case outcomes are proposals.
+- **Files created.** [Innovation analysis](../docs/01-understand/innovation-analysis.md), [Failure DNA concept](../docs/01-understand/failure-dna-concept.md), [Bug Proof Passport concept](../docs/01-understand/bug-proof-passport-concept.md) and [differentiation experiment plan](../docs/01-understand/differentiation-experiment-plan.md).
+- **Files modified.** This usage log and the [decision log](decision-log.md). Prior entries and unrelated workspace changes were preserved.
+- **Proposed decisions.** Keep one sequential workflow, a symptom-specific assertion, the same approved test across known builds, a small manifest and a normal Playwright export. Use case-level evidence and review effort in the comparison. Retain a conditional go within Understand. [FP-003 proposals](decision-log.md#fp-003-proposals--8-december-2026)
+- **Verification performed.** Matched key competitor and precedent claims to primary sources and inspected the Argus fixture test logic. Reviewed the documents for internal consistency and coverage of the seven tasks. Checked changed documents for local link targets, heading anchors and whitespace, and checked the Git working tree against the initial state.
+- **Human review and Git commit.** Pending. The project remains in Understand.
+
+#### Post-session Human Review
+
+- **Review date:** 8 December 2026.
+- **Review method:** ChatGPT-assisted critical document review.
+- **Documents reviewed:** Four innovation documents and both evidence logs.
+- **Documentation assessment:** 55.5/60 (unofficial).
+- **Strongest innovation candidates:** Adaptive Clarification and Bug Proof Passport.
+- **Supporting engineering feature:** Failure DNA.
+- **Key decision:** Recommend a narrow sequential workflow instead of separate autonomous engines.
+- **Limitations:** No implementation, benchmark, competitor trial or user validation completed.
+- **Model configuration verification:** Screenshot evidence reviewed. GPT-6.2 Sol with High reasoning is displayed.
+- **Files created:** 4.
+- **Files modified:** 2.
+- **Lines added:** 226.
+- **Lines removed:** 0.
+- **Execution duration:** Not captured in the submitted screenshots.
+
+#### Screenshot Evidence
+
+- [Model selection](screenshots/FP-003-model-selection.png)
+- [Execution result](screenshots/FP-003-execution-result.png)
+- [Files created and modified](screenshots/FP-003-files-created.png)
+- **Recommendation:** Conditional GO for practical feasibility validation.
+- **Git commit:** Pending.
