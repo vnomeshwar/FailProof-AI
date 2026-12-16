@@ -64,3 +64,22 @@ hypotheses until demonstrated through experiments.
 
 Final technology stack and official competition
 requirements remain pending verification.
+
+## FP-004 feasibility findings · 8 December 2026
+
+The owner authorized an isolated feasibility prototype within Understand. The fixture used the existing Node and Playwright installation, headless Chromium, two localhost build targets and synthetic browser storage. The first batch and its teardown errors were retained. The fixture lifecycle was repaired, and the comparison was repeated with the same test and Notes behavior. [FP-004 usage record](codex-usage-log.md#fp-004--understand--8-december-2026) · [Feasibility results](../docs/01-understand/feasibility-results.md)
+
+| Decision or proposal | Status | Basis |
+| --- | --- | --- |
+| Accept the controlled Notes comparison as initial technical feasibility evidence. | Verified execution · owner review pending | Three Build A runs observed the named symptom and three Build B runs met the expectation after the fixture cleanup repair. [Completed comparison](../experiments/feasibility/evidence/FP-004-repeat/comparison.json) |
+| Retain the named assertion, observed count and runner status in the proof record. | Proposed · owner review pending | Early attempts included occupied ports and an assertion pass with a failed runner exit. The completed attempts distinguish the reported symptom from expected behavior. Synthetic probes cover additional classes. [Initial comparison](../experiments/feasibility/evidence/FP-004/comparison.json) · [Symptom specification](../experiments/feasibility/failure-dna.json) |
+| Continue validation within Understand under a **CONDITIONAL GO**. | Proposed · owner review pending | Review the proof, run the missing-fixture and unrelated-failure controls, and attempt a clean CI replay if approved. Review effort, user demand, differentiation and production fit remain open. [Four-case experiment plan](../docs/01-understand/differentiation-experiment-plan.md) |
+
+**Decision: Accept FP-004 technical feasibility prototype**
+
+- Status: Approved for further validation.
+- Evidence: 12/12 expected outcomes across Codex execution and human replay.
+- Verification: Matching source fingerprints across both completed execution batches.
+- Decision: Retain Playwright and TypeScript for deterministic regression verification.
+- Next action: Validate Failure DNA against misleading browser-level failures in FP-005.
+- Limitations: One synthetic bug validated. Competitive differentiation and CI/CD replay remain unproven.

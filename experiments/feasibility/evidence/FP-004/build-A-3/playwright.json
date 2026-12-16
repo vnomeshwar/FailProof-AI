@@ -1,0 +1,113 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\playwright.config.ts",
+    "rootDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/feasibility",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 55000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/feasibility/evidence/FP-004/build-A-3/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/feasibility",
+        "testIgnore": [],
+        "testMatch": [
+          "notes.spec.ts"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\evidence\\FP-004\\build-A-3\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "",
+        "testDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility",
+        "snapshotDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility",
+        "testIgnore": [],
+        "testMatch": "notes.spec.ts",
+        "timeout": 20000,
+        "use": {
+          "browserName": "chromium",
+          "headless": true,
+          "baseURL": "http://127.0.0.1:4173",
+          "storageState": {
+            "cookies": [],
+            "origins": []
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\evidence\\FP-004\\build-A-3\\playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node server.cjs build-A",
+      "cwd": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 10000
+    }
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "Error: http://127.0.0.1:4173 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.",
+      "stack": "Error: http://127.0.0.1:4173 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer."
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-08T17:03:30.774Z",
+    "duration": 26.628000000000043,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "caseId": "FP-NOTES-DELETE-REFRESH",
+  "symptomRevision": 1,
+  "retries": 0,
+  "attemptsPerBuild": 3,
+  "nodeVersion": "v26.14.0",
+  "playwrightVersion": "1.65.2",
+  "sourceHashes": {
+    "notes.spec.ts": "bbaf0b350065c495eb24746bc216c25775af8242ad8197cfa94d5280b91f2241",
+    "playwright.config.ts": "ba531723dfd05a7b974a21bbd04443778bb100d9cb977e8e50ee6c6121163ca6",
+    "server.cjs": "b983b32cdf7070121b51300951578bd613d407a503da9b003ac8047810e11117",
+    "notes.html": "17945a0dd8ccb878249520ef3a0130f5f235c5f234a33ca8d58e6b0bdfc5c91c",
+    "failure-dna.json": "7542aeb25335dab894c39b68900cd29c00aff090237e9a804053187d69eba251",
+    "run-comparison.cjs": "9dd9f546b2b945242fbdcaf2f50a08d598925c78e5730879176d74b33fa8ea89",
+    "../../package-lock.json": "69fccaf728a86a0aea662a06d6ef1baea7db228311841926893a0811e4eb9ca2"
+  },
+  "attempts": [
+    {
+      "id": "build-A-1",
+      "attemptNumber": 1,
+      "targetBuild": "build-A",
+      "observedBuild": "build-A",
+      "targetURL": "http://127.0.0.1:4173/",
+      "testFile": "notes.spec.ts",
+      "testSha256": "bbaf0b350065c495eb24746bc216c25775af8242ad8197cfa94d5280b91f2241",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-12-08T17:02:32.551Z",
+      "wallDurationMs": 56093,
+      "testDurationMs": 1982,
+      "exitCode": 1,
+      "signal": null,
+      "runnerError": null,
+      "runnerStatus": "failed",
+      "startingConditions": {
+        "freshStorage": true,
+        "resetCompleted": true,
+        "notesAfterReset": 0
+      },
+      "prerequisite": "met",
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "readyAfterReload": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedState": "No FP draft row remains after refresh.",
+        "expectedCount": 0,
+        "observedCount": 1,
+        "result": "failed"
+      },
+      "failure": {
+        "phase": "named assertion",
+        "message": "deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+      },
+      "runnerErrors": [
+        "Timed out waiting 55s for the teardown for plugin setup to run",
+        "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  79 |     phase = 'named assertion';\n  80 |     observation.assertion.result = 'failed';\n> 81 |     expect(observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);\n     |                                               ^\n  82 |     observation.assertion.result = 'passed';\n  83 |   } catch (error) {\n  84 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\notes.spec.ts:81:47"
+      ],
+      "classification": "reported symptom observed",
+      "evidence": {
+        "screenshot": "build-A-1/artifacts/notes-a-deleted-note-stays-absent-after-refresh/after-refresh.png",
+        "observation": "build-A-1/artifacts/notes-a-deleted-note-stays-absent-after-refresh/observation.json",
+        "playwrightReport": "build-A-1/playwright.json",
+        "stdout": "build-A-1/stdout.txt",
+        "stderr": "build-A-1/stderr.txt"
+      }
+    },
+    {
+      "id": "build-A-2",
+      "attemptNumber": 2,
+      "targetBuild": "build-A",
+      "observedBuild": null,
+      "targetURL": "http://127.0.0.1:4173/",
+      "testFile": "notes.spec.ts",
+      "testSha256": "bbaf0b350065c495eb24746bc216c25775af8242ad8197cfa94d5280b91f2241",
+      "browserVersion": null,
+      "startedAt": "2026-12-08T17:03:28.658Z",
+      "wallDurationMs": 1066,
+      "testDurationMs": null,
+      "exitCode": 1,
+      "signal": null,
+      "runnerError": null,
+      "runnerStatus": "no test result",
+      "startingConditions": null,
+      "prerequisite": "unknown",
+      "trigger": null,
+      "assertion": null,
+      "failure": null,
+      "runnerErrors": [
+        "Error: http://127.0.0.1:4173 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer."
+      ],
+      "classification": "infrastructure failure",
+      "evidence": {
+        "screenshot": null,
+        "observation": null,
+        "playwrightReport": "build-A-2/playwright.json",
+        "stdout": "build-A-2/stdout.txt",
+        "stderr": "build-A-2/stderr.txt"
+      }
+    },
+    {
+      "id": "build-A-3",
+      "attemptNumber": 3,
+      "targetBuild": "build-A",
+      "observedBuild": null,
+      "targetURL": "http://127.0.0.1:4173/",
+      "testFile": "notes.spec.ts",
+      "testSha256": "bbaf0b350065c495eb24746bc216c25775af8242ad8197cfa94d5280b91f2241",
+      "browserVersion": null,
+      "startedAt": "2026-12-08T17:03:29.737Z",
+      "wallDurationMs": 1094,
+      "testDurationMs": null,
+      "exitCode": 1,
+      "signal": null,
+      "runnerError": null,
+      "runnerStatus": "no test result",
+      "startingConditions": null,
+      "prerequisite": "unknown",
+      "trigger": null,
+      "assertion": null,
+      "failure": null,
+      "runnerErrors": [
+        "Error: http://127.0.0.1:4173 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer."
+      ],
+      "classification": "infrastructure failure",
+      "evidence": {
+        "screenshot": null,
+        "observation": null,
+        "playwrightReport": "build-A-3/playwright.json",
+        "stdout": "build-A-3/stdout.txt",
+        "stderr": "build-A-3/stderr.txt"
+      }
+    },
+    {
+      "id": "build-B-1",
+      "attemptNumber": 1,
+      "targetBuild": "build-B",
+      "observedBuild": "build-B",
+      "targetURL": "http://127.0.0.1:4174/",
+      "testFile": "notes.spec.ts",
+      "testSha256": "bbaf0b350065c495eb24746bc216c25775af8242ad8197cfa94d5280b91f2241",
+      "browserVersion": "159.0.8154.6",
+      "startedAt": "2026-12-08T17:03:30.847Z",
+      "wallDurationMs": 56308,
+      "testDurationMs": 746,
+      "exitCode": 1,
+      "signal": null,
+      "runnerError": null,
+      "runnerStatus": "passed",
+      "startingConditions": {
+        "freshStorage": true,
+        "resetCompleted": true,
+        "notesAfterReset": 0
+      },
+      "prerequisite": "met",
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "readyAfterReload": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedState": "No FP draft row remains after refresh.",
+        "expectedCount": 0,
+        "observedCount": 0,
+        "result": "passed"
+      },
+      "failure": null,
+      "runnerErrors": [
+        "Timed out waiting 55s for the teardown for plugin setup to run"
+      ],
+      "classification": "inconclusive result",
+      "evidence": {
+        "screenshot": "build-B-1/artifacts/notes-a-deleted-note-stays-absent-after-refresh/after-refresh.png",
+        "observation": "build-B-1/artifacts/notes-a-deleted-note-stays-absent-after-refresh/observation.json",
+        "playwrightReport": "build-B-1/playwright.json",
+        "stdout": "build-B-1/stdout.txt",
+        "stderr": "build-B-1/stderr.txt"
+      }
+    },
+    {
+      "id": "build-B-2",
+      "attemptNumber": 2,
+      "targetBuild": "build-B",
+      "observedBuild": null,
+      "targetURL": "http://127.0.0.1:4174/",
+      "testFile": "notes.spec.ts",
+      "testSha256": "bbaf0b350065c495eb24746bc216c25775af8242ad8197cfa94d5280b91f2241",
+      "browserVersion": null,
+      "startedAt": "2026-12-08T17:04:27.175Z",
+      "wallDurationMs": 1096,
+      "testDurationMs": null,
+      "exitCode": 1,
+      "signal": null,
+      "runnerError": null,
+      "runnerStatus": "no test result",
+      "startingConditions": null,
+      "prerequisite": "unknown",
+      "trigger": null,
+      "assertion": null,
+      "failure": null,
+      "runnerErrors": [
+        "Error: http://127.0.0.1:4174 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer."
+      ],
+      "classification": "infrastructure failure",
+      "evidence": {
+        "screenshot": null,
+        "observation": null,
+        "playwrightReport": "build-B-2/playwright.json",
+        "stdout": "build-B-2/stdout.txt",
+        "stderr": "build-B-2/stderr.txt"
+      }
+    },
+    {
+      "id": "build-B-3",
+      "attemptNumber": 3,
+      "targetBuild": "build-B",
+      "observedBuild": null,
+      "targetURL": "http://127.0.0.1:4174/",
+      "testFile": "notes.spec.ts",
+      "testSha256": "bbaf0b350065c495eb24746bc216c25775af8242ad8197cfa94d5280b91f2241",
+      "browserVersion": null,
+      "startedAt": "2026-12-08T17:04:28.283Z",
+      "wallDurationMs": 1226,
+      "testDurationMs": null,
+      "exitCode": 1,
+      "signal": null,
+      "runnerError": null,
+      "runnerStatus": "no test result",
+      "startingConditions": null,
+      "prerequisite": "unknown",
+      "trigger": null,
+      "assertion": null,
+      "failure": null,
+      "runnerErrors": [
+        "Error: http://127.0.0.1:4174 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer."
+      ],
+      "classification": "infrastructure failure",
+      "evidence": {
+        "screenshot": null,
+        "observation": null,
+        "playwrightReport": "build-B-3/playwright.json",
+        "stdout": "build-B-3/stdout.txt",
+        "stderr": "build-B-3/stderr.txt"
+      }
+    }
+  ]
+}

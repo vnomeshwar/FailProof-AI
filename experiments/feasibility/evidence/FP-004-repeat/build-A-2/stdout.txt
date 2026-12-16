@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 experiments\feasibility\notes.spec.ts:5:1 › a deleted note stays absent after refresh (599ms)
+
+
+  1) experiments\feasibility\notes.spec.ts:5:1 › a deleted note stays absent after refresh ─────────
+
+    Error: deleted-note-remains-absent-after-refresh
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      79 |     phase = 'named assertion';
+      80 |     observation.assertion.result = 'failed';
+    > 81 |     expect(observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);
+         |                                               ^
+      82 |     observation.assertion.result = 'passed';
+      83 |   } catch (error) {
+      84 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };
+        at C:\Users\TECQNIO\Projects\FailProof-AI\experiments\feasibility\notes.spec.ts:81:47
+
+    Error Context: experiments\feasibility\evidence\FP-004-repeat\build-A-2\artifacts\notes-a-deleted-note-stays-absent-after-refresh\error-context.md
+
+  1 failed
+    experiments\feasibility\notes.spec.ts:5:1 › a deleted note stays absent after refresh ──────────

@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+  ok 1 experiments\feasibility\notes.spec.ts:5:1 › a deleted note stays absent after refresh (746ms)
+Timed out waiting 55s for the teardown for plugin setup to run
+
+  1 passed (55.0s)
+  1 error was not a part of any test, see above for details

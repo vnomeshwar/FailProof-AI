@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes</title>
+  <style>
+    body { max-width: 36rem; margin: 3rem auto; padding: 0 1rem; font: 1rem system-ui; }
+    button, input { font: inherit; padding: .35rem .6rem; }
+    form, li { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    li { margin: .5rem 0; }
+    ul { padding: 0; }
+  </style>
+</head>
+<body>
+  <main data-testid="notes-view" data-ready="false">
+    <h1>Notes</h1>
+    <p>Build <strong data-testid="build-id">{{BUILD_ID}}</strong></p>
+    <form>
+      <label for="note-title">Note title</label>
+      <input id="note-title" name="title" maxlength="100" required>
+      <button type="submit">Create note</button>
+    </form>
+    <ul aria-label="Saved notes"></ul>
+    <p id="empty-notes">No notes.</p>
+    <button type="button" id="reset-notes">Reset notes</button>
+  </main>
+  <script>
+    const view = document.querySelector('main');
+    const build = view.querySelector('[data-testid="build-id"]').textContent;
+    const form = view.querySelector('form');
+    const input = view.querySelector('#note-title');
+    const list = view.querySelector('ul');
+    const empty = view.querySelector('#empty-notes');
+    const storageKey = 'failproof-feasibility-notes';
+    let notes = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+
+    function saveNotes() {
+      localStorage.setItem(storageKey, JSON.stringify(notes));
+    }
+
+    function renderNotes() {
+      list.replaceChildren();
+      for (const note of notes) {
+        const row = document.createElement('li');
+        row.dataset.testid = 'note';
+        const title = document.createElement('span');
+        title.textContent = note.title;
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = 'Delete';
+        remove.addEventListener('click', () => {
+          notes = notes.filter(saved => saved.id !== note.id);
+          if (build === 'build-B') {
+            saveNotes();
+          }
+          renderNotes();
+        });
+        row.append(title, remove);
+        list.append(row);
+      }
+      empty.hidden = notes.length > 0;
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const title = input.value.trim();
+      if (!title) return;
+      notes.push({ id: crypto.randomUUID(), title });
+      saveNotes();
+      form.reset();
+      renderNotes();
+    });
+
+    view.querySelector('#reset-notes').addEventListener('click', () => {
+      notes = [];
+      localStorage.removeItem(storageKey);
+      form.reset();
+      renderNotes();
+    });
+
+    renderNotes();
+    view.dataset.ready = 'true';
+  </script>
+</body>
+</html>

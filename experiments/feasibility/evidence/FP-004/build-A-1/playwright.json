@@ -1,0 +1,191 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\playwright.config.ts",
+    "rootDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/feasibility",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 55000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/feasibility/evidence/FP-004/build-A-1/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/feasibility",
+        "testIgnore": [],
+        "testMatch": [
+          "notes.spec.ts"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\evidence\\FP-004\\build-A-1\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility",
+        "snapshotDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility",
+        "testIgnore": [],
+        "testMatch": "notes.spec.ts",
+        "timeout": 20000,
+        "use": {
+          "browserName": "chromium",
+          "headless": true,
+          "baseURL": "http://127.0.0.1:4173",
+          "storageState": {
+            "cookies": [],
+            "origins": []
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\evidence\\FP-004\\build-A-1\\playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": {
+      "command": "node server.cjs build-A",
+      "cwd": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": false,
+      "timeout": 10000
+    }
+  },
+  "suites": [
+    {
+      "title": "notes.spec.ts",
+      "file": "notes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a deleted note stays absent after refresh",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1982,
+                  "error": {
+                    "message": "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\notes.spec.ts:81:47",
+                    "location": {
+                      "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\notes.spec.ts",
+                      "column": 47,
+                      "line": 81
+                    },
+                    "snippet": "  79 |     phase = 'named assertion';\n  80 |     observation.assertion.result = 'failed';\n> 81 |     expect(observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);\n     |                                               ^\n  82 |     observation.assertion.result = 'passed';\n  83 |   } catch (error) {\n  84 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\notes.spec.ts",
+                        "column": 47,
+                        "line": 81
+                      },
+                      "message": "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n  79 |     phase = 'named assertion';\n  80 |     observation.assertion.result = 'failed';\n> 81 |     expect(observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);\n     |                                               ^\n  82 |     observation.assertion.result = 'passed';\n  83 |   } catch (error) {\n  84 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\notes.spec.ts:81:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T17:02:34.892Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\evidence\\FP-004\\build-A-1\\artifacts\\notes-a-deleted-note-stays-absent-after-refresh\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\notes.spec.ts",
+                    "column": 47,
+                    "line": 81
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9ac91c6ddef81ae1436f-cbdcfb3a7c611661a5d8",
+          "file": "notes.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "message": "Timed out waiting 55s for the teardown for plugin setup to run"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-12-08T17:02:33.568Z",
+    "duration": 55011.609,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

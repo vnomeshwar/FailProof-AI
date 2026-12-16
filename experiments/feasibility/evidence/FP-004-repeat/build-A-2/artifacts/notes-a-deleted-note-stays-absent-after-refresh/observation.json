@@ -1,0 +1,27 @@
+{
+  "build": "build-A",
+  "browserVersion": "159.0.8154.6",
+  "startingConditions": {
+    "freshStorage": true,
+    "resetCompleted": true,
+    "notesAfterReset": 0
+  },
+  "prerequisite": "met",
+  "trigger": {
+    "created": true,
+    "disappearedBeforeReload": true,
+    "readyAfterReload": true
+  },
+  "assertion": {
+    "name": "deleted-note-remains-absent-after-refresh",
+    "expectedState": "No FP draft row remains after refresh.",
+    "expectedCount": 0,
+    "observedCount": 1,
+    "result": "failed"
+  },
+  "screenshot": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\evidence\\FP-004-repeat\\build-A-2\\artifacts\\notes-a-deleted-note-stays-absent-after-refresh\\after-refresh.png",
+  "failure": {
+    "phase": "named assertion",
+    "message": "deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+  }
+}

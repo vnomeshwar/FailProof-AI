@@ -1,0 +1,24 @@
+{
+  "build": "build-B",
+  "browserVersion": "159.0.8154.6",
+  "startingConditions": {
+    "freshStorage": true,
+    "resetCompleted": true,
+    "notesAfterReset": 0
+  },
+  "prerequisite": "met",
+  "trigger": {
+    "created": true,
+    "disappearedBeforeReload": true,
+    "readyAfterReload": true
+  },
+  "assertion": {
+    "name": "deleted-note-remains-absent-after-refresh",
+    "expectedState": "No FP draft row remains after refresh.",
+    "expectedCount": 0,
+    "observedCount": 0,
+    "result": "passed"
+  },
+  "screenshot": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\feasibility\\evidence\\FP-004-repeat\\build-B-1\\artifacts\\notes-a-deleted-note-stays-absent-after-refresh\\after-refresh.png",
+  "failure": null
+}

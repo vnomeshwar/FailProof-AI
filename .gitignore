@@ -45,3 +45,12 @@ test-results/
 build/
 dist/
 *.egg-info/
+
+# Node.js dependencies
+node_modules/
+
+# Playwright generated artifacts
+playwright-report/
+test-results/
+playwright/.cache/
+playwright/.auth/

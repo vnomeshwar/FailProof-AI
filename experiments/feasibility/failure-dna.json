@@ -1,0 +1,32 @@
+{
+  "caseId": "FP-NOTES-DELETE-REFRESH",
+  "revision": 1,
+  "reportSource": "FP-004 brief and FP-003 differentiation experiment plan, Case A",
+  "prerequisites": [
+    "The targeted localhost build serves the ready Notes view with its build ID.",
+    "Chromium starts with an empty storage state and Reset notes leaves the list empty."
+  ],
+  "noteTitle": "FP draft",
+  "trigger": [
+    "Create FP draft and verify that its row is visible.",
+    "Delete that row and verify that it disappears.",
+    "Reload and wait for the Notes view to finish rendering persisted state."
+  ],
+  "assertion": {
+    "name": "deleted-note-remains-absent-after-refresh",
+    "observable": "Exact FP draft row count on the ready Notes view after reload",
+    "expectedState": "No FP draft row remains after refresh.",
+    "expectedCount": 0,
+    "reportedIncorrectState": "The single deleted FP draft row reappears after refresh.",
+    "reportedCount": 1
+  },
+  "runtimeRecord": "Each attempt records the observed row count, assertion result, evidence and classification in comparison.json.",
+  "classifications": {
+    "reported symptom observed": "Prerequisites and trigger complete, the named assertion fails, and the count matches the reported wrong state.",
+    "expected behavior observed": "Prerequisites and trigger complete, the named assertion passes, and the count matches the expected state.",
+    "unrelated failure": "A different functional check fails after prerequisites are met, or the named assertion fails with a measured count outside the symptom rule.",
+    "missing prerequisite": "A required starting condition is positively shown to be absent.",
+    "infrastructure failure": "Evidence identifies a browser, runner, or fixture service failure.",
+    "inconclusive result": "Usable evidence for a more specific classification is missing or inconsistent."
+  }
+}
