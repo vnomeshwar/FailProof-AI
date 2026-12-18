@@ -1,0 +1,180 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\playwright.config.ts",
+    "rootDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 55000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls/evidence/FP-005/unrelated-ui-3/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls",
+        "testIgnore": [],
+        "testMatch": [
+          "notes.spec.ts"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005\\unrelated-ui-3\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls",
+        "snapshotDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls",
+        "testIgnore": [],
+        "testMatch": "notes.spec.ts",
+        "timeout": 20000,
+        "use": {
+          "browserName": "chromium",
+          "headless": true,
+          "storageState": {
+            "cookies": [],
+            "origins": []
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005\\unrelated-ui-3\\playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "notes.spec.ts",
+      "file": "notes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a deleted note stays absent after refresh",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 441,
+                  "error": {
+                    "message": "Error: notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:105:56",
+                    "location": {
+                      "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                      "column": 56,
+                      "line": 105
+                    },
+                    "snippet": " \u001b[90m 103 |\u001b[39m     phase \u001b[33m=\u001b[39m \u001b[32m'heading assertion'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 104 |\u001b[39m     observation\u001b[33m.\u001b[39mheadingVisible \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m view\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Notes'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39misVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 105 |\u001b[39m     expect(observation\u001b[33m.\u001b[39mheadingVisible\u001b[33m,\u001b[39m checks\u001b[33m.\u001b[39mheading)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 106 |\u001b[39m   } \u001b[36mcatch\u001b[39m (error) {\n \u001b[90m 107 |\u001b[39m     failure \u001b[33m=\u001b[39m error\u001b[33m;\u001b[39m\n \u001b[90m 108 |\u001b[39m     observation\u001b[33m.\u001b[39mfailure \u001b[33m=\u001b[39m { phase\u001b[33m,\u001b[39m message\u001b[33m:\u001b[39m error \u001b[36minstanceof\u001b[39m \u001b[33mError\u001b[39m \u001b[33m?\u001b[39m error\u001b[33m.\u001b[39mmessage \u001b[33m:\u001b[39m \u001b[33mString\u001b[39m(error) }\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                        "column": 56,
+                        "line": 105
+                      },
+                      "message": "Error: notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  103 |     phase = 'heading assertion';\n  104 |     observation.headingVisible = await view.getByRole('heading', { name: 'Notes', exact: true }).isVisible();\n> 105 |     expect(observation.headingVisible, checks.heading).toBe(true);\n      |                                                        ^\n  106 |   } catch (error) {\n  107 |     failure = error;\n  108 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:105:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:11:10.135Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005\\unrelated-ui-3\\artifacts\\notes-a-deleted-note-stays-absent-after-refresh\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                    "column": 56,
+                    "line": 105
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9ac91c6ddef81ae1436f-cbdcfb3a7c611661a5d8",
+          "file": "notes.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T11:11:09.732Z",
+    "duration": 1264.39,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

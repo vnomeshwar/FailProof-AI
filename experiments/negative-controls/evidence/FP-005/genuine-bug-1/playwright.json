@@ -1,0 +1,180 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\playwright.config.ts",
+    "rootDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 55000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls/evidence/FP-005/genuine-bug-1/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls",
+        "testIgnore": [],
+        "testMatch": [
+          "notes.spec.ts"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005\\genuine-bug-1\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls",
+        "snapshotDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls",
+        "testIgnore": [],
+        "testMatch": "notes.spec.ts",
+        "timeout": 20000,
+        "use": {
+          "browserName": "chromium",
+          "headless": true,
+          "storageState": {
+            "cookies": [],
+            "origins": []
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005\\genuine-bug-1\\playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "notes.spec.ts",
+      "file": "notes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a deleted note stays absent after refresh",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 417,
+                  "error": {
+                    "message": "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m",
+                    "stack": "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:100:67",
+                    "location": {
+                      "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                      "column": 67,
+                      "line": 100
+                    },
+                    "snippet": " \u001b[90m  98 |\u001b[39m     phase \u001b[33m=\u001b[39m \u001b[32m'symptom assertion'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m     observation\u001b[33m.\u001b[39msymptom\u001b[33m.\u001b[39mresult \u001b[33m=\u001b[39m \u001b[32m'failed'\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m     expect(observation\u001b[33m.\u001b[39msymptom\u001b[33m.\u001b[39mobservedCount\u001b[33m,\u001b[39m dna\u001b[33m.\u001b[39massertion\u001b[33m.\u001b[39mname)\u001b[33m.\u001b[39mtoBe(dna\u001b[33m.\u001b[39massertion\u001b[33m.\u001b[39mexpectedCount)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m     observation\u001b[33m.\u001b[39msymptom\u001b[33m.\u001b[39mresult \u001b[33m=\u001b[39m \u001b[32m'passed'\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 102 |\u001b[39m\n \u001b[90m 103 |\u001b[39m     phase \u001b[33m=\u001b[39m \u001b[32m'heading assertion'\u001b[39m\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                        "column": 67,
+                        "line": 100
+                      },
+                      "message": "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   98 |     phase = 'symptom assertion';\n   99 |     observation.symptom.result = 'failed';\n> 100 |     expect(observation.symptom.observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);\n      |                                                                   ^\n  101 |     observation.symptom.result = 'passed';\n  102 |\n  103 |     phase = 'heading assertion';\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:100:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:10:50.630Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005\\genuine-bug-1\\artifacts\\notes-a-deleted-note-stays-absent-after-refresh\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                    "column": 67,
+                    "line": 100
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9ac91c6ddef81ae1436f-cbdcfb3a7c611661a5d8",
+          "file": "notes.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T11:10:50.164Z",
+    "duration": 1406.5459999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

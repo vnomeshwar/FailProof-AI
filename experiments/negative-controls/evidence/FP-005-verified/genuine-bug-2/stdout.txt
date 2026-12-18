@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh (432ms)
+
+
+  1) experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ───
+
+    Error: deleted-note-remains-absent-after-refresh
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+       98 |     phase = 'symptom assertion';
+       99 |     observation.symptom.result = 'failed';
+    > 100 |     expect(observation.symptom.observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);
+          |                                                                   ^
+      101 |     observation.symptom.result = 'passed';
+      102 |
+      103 |     phase = 'heading assertion';
+        at C:\Users\TECQNIO\Projects\FailProof-AI\experiments\negative-controls\notes.spec.ts:100:67
+
+    Error Context: experiments\negative-controls\evidence\FP-005-verified\genuine-bug-2\artifacts\notes-a-deleted-note-stays-absent-after-refresh\error-context.md
+
+  1 failed
+    experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ────

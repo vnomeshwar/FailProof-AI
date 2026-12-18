@@ -1,0 +1,29 @@
+{
+  "browserVersion": "159.0.8154.6",
+  "readiness": {
+    "initial": true,
+    "afterReload": true
+  },
+  "starting": {
+    "freshStorage": true,
+    "resetControl": true,
+    "notesAfterReset": 0
+  },
+  "trigger": {
+    "created": true,
+    "disappearedBeforeReload": true,
+    "reloaded": true
+  },
+  "symptom": {
+    "name": "deleted-note-remains-absent-after-refresh",
+    "expectedCount": 0,
+    "observedCount": null,
+    "result": "not reached"
+  },
+  "headingVisible": null,
+  "failure": {
+    "phase": "capture observation",
+    "message": "post-refresh-row-count-was-captured\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+  },
+  "screenshotError": null
+}

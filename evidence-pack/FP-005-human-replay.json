@@ -1,0 +1,1087 @@
+{
+  "attemptsPerScenario": 3,
+  "retries": 0,
+  "node": "v26.14.0",
+  "platform": "win32 x64",
+  "playwright": "1.65.2",
+  "sourceFingerprints": {
+    "stableAtBatchEnd": true,
+    "sha256": {
+      "package-lock.json": "69fccaf728a86a0aea662a06d6ef1baea7db228311841926893a0811e4eb9ca2",
+      "experiments/feasibility/failure-dna.json": "7542aeb25335dab894c39b68900cd29c00aff090237e9a804053187d69eba251",
+      "experiments/feasibility/notes.html": "17945a0dd8ccb878249520ef3a0130f5f235c5f234a33ca8d58e6b0bdfc5c91c",
+      "experiments/feasibility/server.cjs": "18e855292a1d7597f4cd93aa64f872a4f2380a870b18ce7133c34b007a57b091",
+      "experiments/negative-controls/classify.cjs": "39c4e6fdbdf87482370451d20cfa3877ffba1f06f2eabaad9c74cf16ab2c6aa7",
+      "experiments/negative-controls/notes.spec.ts": "930a5d55a5bb2f7174696330c782cfbcbfbfe91e82b8f41686ee6dd1d1313ad4",
+      "experiments/negative-controls/playwright.config.ts": "0e8b3338911f7ebb7f52d9ee85440ae6e8b9d61d7e3da96d6e2273e21e9ee840",
+      "experiments/negative-controls/run-comparison.cjs": "0a37c627cbaea89decc1d63e5848bb7d03d91f82b4f1746c4d0af4858cabcee0",
+      "experiments/negative-controls/scenarios.cjs": "3e5f40c9fb5a27902988f0b9dd49d8a317bf6837b403bb24c5609a29ac8955c8"
+    }
+  },
+  "metrics": {
+    "sixWay": {
+      "correct": 18,
+      "incorrect": 0,
+      "accuracy": 1
+    },
+    "failureDna": {
+      "confusion": {
+        "truePositive": 3,
+        "falseNegative": 0,
+        "falsePositive": 0,
+        "trueNegative": 15
+      },
+      "correct": 18,
+      "incorrect": 0,
+      "unavailable": 0,
+      "falseBugConfirmations": 0,
+      "genuineBugDetectionRate": 1,
+      "negativeControlRejectionRate": 1
+    },
+    "naiveBaseline": {
+      "confusion": {
+        "truePositive": 3,
+        "falseNegative": 0,
+        "falsePositive": 12,
+        "trueNegative": 3
+      },
+      "correct": 6,
+      "incorrect": 12,
+      "unavailable": 0,
+      "falseBugConfirmations": 12,
+      "genuineBugDetectionRate": 1,
+      "negativeControlRejectionRate": 0.2
+    }
+  },
+  "attempts": [
+    {
+      "id": "genuine-bug-1",
+      "scenarioId": "genuine-bug",
+      "repetition": 1,
+      "expected": "reported symptom observed",
+      "classification": "reported symptom observed",
+      "reason": "The named assertion failed with the exact reported row count.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:41.514Z",
+      "wallDurationMs": 1529,
+      "testDurationMs": 382,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   98 |     phase = 'symptom assertion';\n   99 |     observation.symptom.result = 'failed';\n> 100 |     expect(observation.symptom.observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);\n      |                                                                   ^\n  101 |     observation.symptom.result = 'passed';\n  102 |\n  103 |     phase = 'heading assertion';\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:100:67"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 1,
+        "result": "failed"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "symptom assertion",
+        "message": "deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "genuine-bug-1/notes.png",
+        "observation": "genuine-bug-1/observation.json",
+        "playwrightReport": "genuine-bug-1/playwright.json",
+        "stdout": "genuine-bug-1/stdout.txt",
+        "stderr": "genuine-bug-1/stderr.txt"
+      }
+    },
+    {
+      "id": "genuine-bug-2",
+      "scenarioId": "genuine-bug",
+      "repetition": 2,
+      "expected": "reported symptom observed",
+      "classification": "reported symptom observed",
+      "reason": "The named assertion failed with the exact reported row count.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:43.047Z",
+      "wallDurationMs": 1511,
+      "testDurationMs": 414,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   98 |     phase = 'symptom assertion';\n   99 |     observation.symptom.result = 'failed';\n> 100 |     expect(observation.symptom.observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);\n      |                                                                   ^\n  101 |     observation.symptom.result = 'passed';\n  102 |\n  103 |     phase = 'heading assertion';\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:100:67"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 1,
+        "result": "failed"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "symptom assertion",
+        "message": "deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "genuine-bug-2/notes.png",
+        "observation": "genuine-bug-2/observation.json",
+        "playwrightReport": "genuine-bug-2/playwright.json",
+        "stdout": "genuine-bug-2/stdout.txt",
+        "stderr": "genuine-bug-2/stderr.txt"
+      }
+    },
+    {
+      "id": "genuine-bug-3",
+      "scenarioId": "genuine-bug",
+      "repetition": 3,
+      "expected": "reported symptom observed",
+      "classification": "reported symptom observed",
+      "reason": "The named assertion failed with the exact reported row count.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:44.561Z",
+      "wallDurationMs": 1558,
+      "testDurationMs": 426,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\n\n   98 |     phase = 'symptom assertion';\n   99 |     observation.symptom.result = 'failed';\n> 100 |     expect(observation.symptom.observedCount, dna.assertion.name).toBe(dna.assertion.expectedCount);\n      |                                                                   ^\n  101 |     observation.symptom.result = 'passed';\n  102 |\n  103 |     phase = 'heading assertion';\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:100:67"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 1,
+        "result": "failed"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "symptom assertion",
+        "message": "deleted-note-remains-absent-after-refresh\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "genuine-bug-3/notes.png",
+        "observation": "genuine-bug-3/observation.json",
+        "playwrightReport": "genuine-bug-3/playwright.json",
+        "stdout": "genuine-bug-3/stdout.txt",
+        "stderr": "genuine-bug-3/stderr.txt"
+      }
+    },
+    {
+      "id": "fixed-application-1",
+      "scenarioId": "fixed-application",
+      "repetition": 1,
+      "expected": "expected behavior observed",
+      "classification": "expected behavior observed",
+      "reason": "The named assertion and the overall test passed.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:46.121Z",
+      "wallDurationMs": 1453,
+      "testDurationMs": 368,
+      "runner": {
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null,
+        "processError": null,
+        "errors": []
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 0,
+        "result": "passed"
+      },
+      "headingVisible": true,
+      "failure": null,
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "fixed-application-1/notes.png",
+        "observation": "fixed-application-1/observation.json",
+        "playwrightReport": "fixed-application-1/playwright.json",
+        "stdout": "fixed-application-1/stdout.txt",
+        "stderr": "fixed-application-1/stderr.txt"
+      }
+    },
+    {
+      "id": "fixed-application-2",
+      "scenarioId": "fixed-application",
+      "repetition": 2,
+      "expected": "expected behavior observed",
+      "classification": "expected behavior observed",
+      "reason": "The named assertion and the overall test passed.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:47.576Z",
+      "wallDurationMs": 2025,
+      "testDurationMs": 637,
+      "runner": {
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null,
+        "processError": null,
+        "errors": []
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 0,
+        "result": "passed"
+      },
+      "headingVisible": true,
+      "failure": null,
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "fixed-application-2/notes.png",
+        "observation": "fixed-application-2/observation.json",
+        "playwrightReport": "fixed-application-2/playwright.json",
+        "stdout": "fixed-application-2/stdout.txt",
+        "stderr": "fixed-application-2/stderr.txt"
+      }
+    },
+    {
+      "id": "fixed-application-3",
+      "scenarioId": "fixed-application",
+      "repetition": 3,
+      "expected": "expected behavior observed",
+      "classification": "expected behavior observed",
+      "reason": "The named assertion and the overall test passed.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:49.604Z",
+      "wallDurationMs": 2357,
+      "testDurationMs": 529,
+      "runner": {
+        "status": "passed",
+        "exitCode": 0,
+        "signal": null,
+        "processError": null,
+        "errors": []
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 0,
+        "result": "passed"
+      },
+      "headingVisible": true,
+      "failure": null,
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "fixed-application-3/notes.png",
+        "observation": "fixed-application-3/observation.json",
+        "playwrightReport": "fixed-application-3/playwright.json",
+        "stdout": "fixed-application-3/stdout.txt",
+        "stderr": "fixed-application-3/stderr.txt"
+      }
+    },
+    {
+      "id": "missing-prerequisite-1",
+      "scenarioId": "missing-prerequisite",
+      "repetition": 1,
+      "expected": "missing prerequisite",
+      "classification": "missing prerequisite",
+      "reason": "A named pre-trigger check measured an absent starting condition.",
+      "prerequisite": "missing",
+      "triggerStatus": "not started",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:35:51.963Z",
+      "wallDurationMs": 1690,
+      "testDurationMs": 226,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: reset-control-is-available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     phase = 'starting conditions';\n  69 |     observation.starting.resetControl = await reset.isVisible();\n> 70 |     expect(observation.starting.resetControl, checks.resetControl).toBe(true);\n     |                                                                    ^\n  71 |     await reset.click();\n  72 |     observation.starting.notesAfterReset = await rows.count();\n  73 |     expect(observation.starting.notesAfterReset, checks.emptyList).toBe(0);\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:70:68"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": false
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": false,
+        "notesAfterReset": null
+      },
+      "trigger": {
+        "created": false,
+        "disappearedBeforeReload": false,
+        "reloaded": false
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "starting conditions",
+        "message": "reset-control-is-available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "missing-prerequisite-1/notes.png",
+        "observation": "missing-prerequisite-1/observation.json",
+        "playwrightReport": "missing-prerequisite-1/playwright.json",
+        "stdout": "missing-prerequisite-1/stdout.txt",
+        "stderr": "missing-prerequisite-1/stderr.txt"
+      }
+    },
+    {
+      "id": "missing-prerequisite-2",
+      "scenarioId": "missing-prerequisite",
+      "repetition": 2,
+      "expected": "missing prerequisite",
+      "classification": "missing prerequisite",
+      "reason": "A named pre-trigger check measured an absent starting condition.",
+      "prerequisite": "missing",
+      "triggerStatus": "not started",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:35:53.656Z",
+      "wallDurationMs": 1306,
+      "testDurationMs": 217,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: reset-control-is-available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     phase = 'starting conditions';\n  69 |     observation.starting.resetControl = await reset.isVisible();\n> 70 |     expect(observation.starting.resetControl, checks.resetControl).toBe(true);\n     |                                                                    ^\n  71 |     await reset.click();\n  72 |     observation.starting.notesAfterReset = await rows.count();\n  73 |     expect(observation.starting.notesAfterReset, checks.emptyList).toBe(0);\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:70:68"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": false
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": false,
+        "notesAfterReset": null
+      },
+      "trigger": {
+        "created": false,
+        "disappearedBeforeReload": false,
+        "reloaded": false
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "starting conditions",
+        "message": "reset-control-is-available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "missing-prerequisite-2/notes.png",
+        "observation": "missing-prerequisite-2/observation.json",
+        "playwrightReport": "missing-prerequisite-2/playwright.json",
+        "stdout": "missing-prerequisite-2/stdout.txt",
+        "stderr": "missing-prerequisite-2/stderr.txt"
+      }
+    },
+    {
+      "id": "missing-prerequisite-3",
+      "scenarioId": "missing-prerequisite",
+      "repetition": 3,
+      "expected": "missing prerequisite",
+      "classification": "missing prerequisite",
+      "reason": "A named pre-trigger check measured an absent starting condition.",
+      "prerequisite": "missing",
+      "triggerStatus": "not started",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:35:54.963Z",
+      "wallDurationMs": 1315,
+      "testDurationMs": 219,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: reset-control-is-available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  68 |     phase = 'starting conditions';\n  69 |     observation.starting.resetControl = await reset.isVisible();\n> 70 |     expect(observation.starting.resetControl, checks.resetControl).toBe(true);\n     |                                                                    ^\n  71 |     await reset.click();\n  72 |     observation.starting.notesAfterReset = await rows.count();\n  73 |     expect(observation.starting.notesAfterReset, checks.emptyList).toBe(0);\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:70:68"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": false
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": false,
+        "notesAfterReset": null
+      },
+      "trigger": {
+        "created": false,
+        "disappearedBeforeReload": false,
+        "reloaded": false
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "starting conditions",
+        "message": "reset-control-is-available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "missing-prerequisite-3/notes.png",
+        "observation": "missing-prerequisite-3/observation.json",
+        "playwrightReport": "missing-prerequisite-3/playwright.json",
+        "stdout": "missing-prerequisite-3/stdout.txt",
+        "stderr": "missing-prerequisite-3/stderr.txt"
+      }
+    },
+    {
+      "id": "unrelated-ui-1",
+      "scenarioId": "unrelated-ui",
+      "repetition": 1,
+      "expected": "unrelated failure",
+      "classification": "unrelated failure",
+      "reason": "The symptom assertion passed and the independently named heading assertion failed.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:56.280Z",
+      "wallDurationMs": 1521,
+      "testDurationMs": 417,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  103 |     phase = 'heading assertion';\n  104 |     observation.headingVisible = await view.getByRole('heading', { name: 'Notes', exact: true }).isVisible();\n> 105 |     expect(observation.headingVisible, checks.heading).toBe(true);\n      |                                                        ^\n  106 |   } catch (error) {\n  107 |     failure = error;\n  108 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:105:56"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 0,
+        "result": "passed"
+      },
+      "headingVisible": false,
+      "failure": {
+        "phase": "heading assertion",
+        "message": "notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "unrelated-ui-1/notes.png",
+        "observation": "unrelated-ui-1/observation.json",
+        "playwrightReport": "unrelated-ui-1/playwright.json",
+        "stdout": "unrelated-ui-1/stdout.txt",
+        "stderr": "unrelated-ui-1/stderr.txt"
+      }
+    },
+    {
+      "id": "unrelated-ui-2",
+      "scenarioId": "unrelated-ui",
+      "repetition": 2,
+      "expected": "unrelated failure",
+      "classification": "unrelated failure",
+      "reason": "The symptom assertion passed and the independently named heading assertion failed.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:57.803Z",
+      "wallDurationMs": 1639,
+      "testDurationMs": 502,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  103 |     phase = 'heading assertion';\n  104 |     observation.headingVisible = await view.getByRole('heading', { name: 'Notes', exact: true }).isVisible();\n> 105 |     expect(observation.headingVisible, checks.heading).toBe(true);\n      |                                                        ^\n  106 |   } catch (error) {\n  107 |     failure = error;\n  108 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:105:56"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 0,
+        "result": "passed"
+      },
+      "headingVisible": false,
+      "failure": {
+        "phase": "heading assertion",
+        "message": "notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "unrelated-ui-2/notes.png",
+        "observation": "unrelated-ui-2/observation.json",
+        "playwrightReport": "unrelated-ui-2/playwright.json",
+        "stdout": "unrelated-ui-2/stdout.txt",
+        "stderr": "unrelated-ui-2/stderr.txt"
+      }
+    },
+    {
+      "id": "unrelated-ui-3",
+      "scenarioId": "unrelated-ui",
+      "repetition": 3,
+      "expected": "unrelated failure",
+      "classification": "unrelated failure",
+      "reason": "The symptom assertion passed and the independently named heading assertion failed.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": true,
+      "startedAt": "2026-12-16T12:35:59.443Z",
+      "wallDurationMs": 1482,
+      "testDurationMs": 388,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  103 |     phase = 'heading assertion';\n  104 |     observation.headingVisible = await view.getByRole('heading', { name: 'Notes', exact: true }).isVisible();\n> 105 |     expect(observation.headingVisible, checks.heading).toBe(true);\n      |                                                        ^\n  106 |   } catch (error) {\n  107 |     failure = error;\n  108 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:105:56"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": 0,
+        "result": "passed"
+      },
+      "headingVisible": false,
+      "failure": {
+        "phase": "heading assertion",
+        "message": "notes-heading-is-visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "unrelated-ui-3/notes.png",
+        "observation": "unrelated-ui-3/observation.json",
+        "playwrightReport": "unrelated-ui-3/playwright.json",
+        "stdout": "unrelated-ui-3/stdout.txt",
+        "stderr": "unrelated-ui-3/stderr.txt"
+      }
+    },
+    {
+      "id": "infrastructure-1",
+      "scenarioId": "infrastructure",
+      "repetition": 1,
+      "expected": "infrastructure failure",
+      "classification": "infrastructure failure",
+      "reason": "Browser navigation recorded an actual connection error.",
+      "prerequisite": "unknown",
+      "triggerStatus": "not started",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:36:00.927Z",
+      "wallDurationMs": 2281,
+      "testDurationMs": 1181,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:58056/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:58056/\", waiting until \"load\"\u001b[22m\n\n\n  60 |\n  61 |     phase = 'open Notes';\n> 62 |     const response = await page.goto(url);\n     |                                 ^\n  63 |     expect(response?.ok(), 'Notes opens successfully').toBe(true);\n  64 |     await expect(view).toHaveAttribute('data-ready', 'true');\n  65 |     await expect(view.getByTestId('build-id')).toHaveText(build);\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:62:33"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": false,
+        "afterReload": false
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": null,
+        "notesAfterReset": null
+      },
+      "trigger": {
+        "created": false,
+        "disappearedBeforeReload": false,
+        "reloaded": false
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "open Notes",
+        "message": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:58056/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:58056/\", waiting until \"load\"\u001b[22m\n"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": null,
+        "observation": "infrastructure-1/observation.json",
+        "playwrightReport": "infrastructure-1/playwright.json",
+        "stdout": "infrastructure-1/stdout.txt",
+        "stderr": "infrastructure-1/stderr.txt"
+      }
+    },
+    {
+      "id": "infrastructure-2",
+      "scenarioId": "infrastructure",
+      "repetition": 2,
+      "expected": "infrastructure failure",
+      "classification": "infrastructure failure",
+      "reason": "Browser navigation recorded an actual connection error.",
+      "prerequisite": "unknown",
+      "triggerStatus": "not started",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:36:03.210Z",
+      "wallDurationMs": 2313,
+      "testDurationMs": 1197,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:58058/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:58058/\", waiting until \"load\"\u001b[22m\n\n\n  60 |\n  61 |     phase = 'open Notes';\n> 62 |     const response = await page.goto(url);\n     |                                 ^\n  63 |     expect(response?.ok(), 'Notes opens successfully').toBe(true);\n  64 |     await expect(view).toHaveAttribute('data-ready', 'true');\n  65 |     await expect(view.getByTestId('build-id')).toHaveText(build);\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:62:33"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": false,
+        "afterReload": false
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": null,
+        "notesAfterReset": null
+      },
+      "trigger": {
+        "created": false,
+        "disappearedBeforeReload": false,
+        "reloaded": false
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "open Notes",
+        "message": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:58058/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:58058/\", waiting until \"load\"\u001b[22m\n"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": null,
+        "observation": "infrastructure-2/observation.json",
+        "playwrightReport": "infrastructure-2/playwright.json",
+        "stdout": "infrastructure-2/stdout.txt",
+        "stderr": "infrastructure-2/stderr.txt"
+      }
+    },
+    {
+      "id": "infrastructure-3",
+      "scenarioId": "infrastructure",
+      "repetition": 3,
+      "expected": "infrastructure failure",
+      "classification": "infrastructure failure",
+      "reason": "Browser navigation recorded an actual connection error.",
+      "prerequisite": "unknown",
+      "triggerStatus": "not started",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:36:05.525Z",
+      "wallDurationMs": 2302,
+      "testDurationMs": 1196,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:58060/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:58060/\", waiting until \"load\"\u001b[22m\n\n\n  60 |\n  61 |     phase = 'open Notes';\n> 62 |     const response = await page.goto(url);\n     |                                 ^\n  63 |     expect(response?.ok(), 'Notes opens successfully').toBe(true);\n  64 |     await expect(view).toHaveAttribute('data-ready', 'true');\n  65 |     await expect(view.getByTestId('build-id')).toHaveText(build);\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:62:33"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": false,
+        "afterReload": false
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": null,
+        "notesAfterReset": null
+      },
+      "trigger": {
+        "created": false,
+        "disappearedBeforeReload": false,
+        "reloaded": false
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "open Notes",
+        "message": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:58060/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:58060/\", waiting until \"load\"\u001b[22m\n"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": null,
+        "observation": "infrastructure-3/observation.json",
+        "playwrightReport": "infrastructure-3/playwright.json",
+        "stdout": "infrastructure-3/stdout.txt",
+        "stderr": "infrastructure-3/stderr.txt"
+      }
+    },
+    {
+      "id": "insufficient-evidence-1",
+      "scenarioId": "insufficient-evidence",
+      "repetition": 1,
+      "expected": "inconclusive result",
+      "classification": "inconclusive result",
+      "reason": "A verified prerequisite, completed trigger, observation or screenshot is missing.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:36:07.830Z",
+      "wallDurationMs": 1579,
+      "testDurationMs": 370,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: post-refresh-row-count-was-captured\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  94 |     phase = 'capture observation';\n  95 |     if (!omitCount) observation.symptom.observedCount = await note.count();\n> 96 |     expect(Number.isInteger(observation.symptom.observedCount), checks.observation).toBe(true);\n     |                                                                                     ^\n  97 |\n  98 |     phase = 'symptom assertion';\n  99 |     observation.symptom.result = 'failed';\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:96:85"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "capture observation",
+        "message": "post-refresh-row-count-was-captured\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "insufficient-evidence-1/notes.png",
+        "observation": "insufficient-evidence-1/observation.json",
+        "playwrightReport": "insufficient-evidence-1/playwright.json",
+        "stdout": "insufficient-evidence-1/stdout.txt",
+        "stderr": "insufficient-evidence-1/stderr.txt"
+      }
+    },
+    {
+      "id": "insufficient-evidence-2",
+      "scenarioId": "insufficient-evidence",
+      "repetition": 2,
+      "expected": "inconclusive result",
+      "classification": "inconclusive result",
+      "reason": "A verified prerequisite, completed trigger, observation or screenshot is missing.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:36:09.410Z",
+      "wallDurationMs": 1522,
+      "testDurationMs": 406,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: post-refresh-row-count-was-captured\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  94 |     phase = 'capture observation';\n  95 |     if (!omitCount) observation.symptom.observedCount = await note.count();\n> 96 |     expect(Number.isInteger(observation.symptom.observedCount), checks.observation).toBe(true);\n     |                                                                                     ^\n  97 |\n  98 |     phase = 'symptom assertion';\n  99 |     observation.symptom.result = 'failed';\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:96:85"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "capture observation",
+        "message": "post-refresh-row-count-was-captured\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "insufficient-evidence-2/notes.png",
+        "observation": "insufficient-evidence-2/observation.json",
+        "playwrightReport": "insufficient-evidence-2/playwright.json",
+        "stdout": "insufficient-evidence-2/stdout.txt",
+        "stderr": "insufficient-evidence-2/stderr.txt"
+      }
+    },
+    {
+      "id": "insufficient-evidence-3",
+      "scenarioId": "insufficient-evidence",
+      "repetition": 3,
+      "expected": "inconclusive result",
+      "classification": "inconclusive result",
+      "reason": "A verified prerequisite, completed trigger, observation or screenshot is missing.",
+      "prerequisite": "met",
+      "triggerStatus": "completed",
+      "symptomEvidenceComplete": false,
+      "startedAt": "2026-12-16T12:36:10.935Z",
+      "wallDurationMs": 1535,
+      "testDurationMs": 444,
+      "runner": {
+        "status": "failed",
+        "exitCode": 1,
+        "signal": null,
+        "processError": null,
+        "errors": [
+          "Error: post-refresh-row-count-was-captured\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  94 |     phase = 'capture observation';\n  95 |     if (!omitCount) observation.symptom.observedCount = await note.count();\n> 96 |     expect(Number.isInteger(observation.symptom.observedCount), checks.observation).toBe(true);\n     |                                                                                     ^\n  97 |\n  98 |     phase = 'symptom assertion';\n  99 |     observation.symptom.result = 'failed';\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:96:85"
+        ]
+      },
+      "browserVersion": "159.0.8154.6",
+      "readiness": {
+        "initial": true,
+        "afterReload": true
+      },
+      "starting": {
+        "freshStorage": true,
+        "resetControl": true,
+        "notesAfterReset": 0
+      },
+      "trigger": {
+        "created": true,
+        "disappearedBeforeReload": true,
+        "reloaded": true
+      },
+      "assertion": {
+        "name": "deleted-note-remains-absent-after-refresh",
+        "expectedCount": 0,
+        "observedCount": null,
+        "result": "not reached"
+      },
+      "headingVisible": null,
+      "failure": {
+        "phase": "capture observation",
+        "message": "post-refresh-row-count-was-captured\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m"
+      },
+      "screenshotError": null,
+      "sourceFingerprints": "sourceFingerprints.sha256",
+      "evidence": {
+        "screenshot": "insufficient-evidence-3/notes.png",
+        "observation": "insufficient-evidence-3/observation.json",
+        "playwrightReport": "insufficient-evidence-3/playwright.json",
+        "stdout": "insufficient-evidence-3/stdout.txt",
+        "stderr": "insufficient-evidence-3/stderr.txt"
+      }
+    }
+  ]
+}

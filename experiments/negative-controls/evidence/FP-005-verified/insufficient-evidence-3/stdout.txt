@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh (453ms)
+
+
+  1) experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ───
+
+    Error: post-refresh-row-count-was-captured
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      94 |     phase = 'capture observation';
+      95 |     if (!omitCount) observation.symptom.observedCount = await note.count();
+    > 96 |     expect(Number.isInteger(observation.symptom.observedCount), checks.observation).toBe(true);
+         |                                                                                     ^
+      97 |
+      98 |     phase = 'symptom assertion';
+      99 |     observation.symptom.result = 'failed';
+        at C:\Users\TECQNIO\Projects\FailProof-AI\experiments\negative-controls\notes.spec.ts:96:85
+
+    Error Context: experiments\negative-controls\evidence\FP-005-verified\insufficient-evidence-3\artifacts\notes-a-deleted-note-stays-absent-after-refresh\error-context.md
+
+  1 failed
+    experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ────

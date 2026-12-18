@@ -1,0 +1,26 @@
+{
+  "browserVersion": "159.0.8154.6",
+  "readiness": {
+    "initial": true,
+    "afterReload": true
+  },
+  "starting": {
+    "freshStorage": true,
+    "resetControl": true,
+    "notesAfterReset": 0
+  },
+  "trigger": {
+    "created": true,
+    "disappearedBeforeReload": true,
+    "reloaded": true
+  },
+  "symptom": {
+    "name": "deleted-note-remains-absent-after-refresh",
+    "expectedCount": 0,
+    "observedCount": 0,
+    "result": "passed"
+  },
+  "headingVisible": true,
+  "failure": null,
+  "screenshotError": null
+}

@@ -1,0 +1,26 @@
+
+Running 1 test using 1 worker
+
+  x  1 experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh (1.2s)
+
+
+  1) experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ───
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:61265/
+    Call log:
+      - navigating to "http://127.0.0.1:61265/", waiting until "load"
+
+
+      60 |
+      61 |     phase = 'open Notes';
+    > 62 |     const response = await page.goto(url);
+         |                                 ^
+      63 |     expect(response?.ok(), 'Notes opens successfully').toBe(true);
+      64 |     await expect(view).toHaveAttribute('data-ready', 'true');
+      65 |     await expect(view.getByTestId('build-id')).toHaveText(build);
+        at C:\Users\TECQNIO\Projects\FailProof-AI\experiments\negative-controls\notes.spec.ts:62:33
+
+    Error Context: experiments\negative-controls\evidence\FP-005\infrastructure-2\artifacts\notes-a-deleted-note-stays-absent-after-refresh\error-context.md
+
+  1 failed
+    experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ────

@@ -1,0 +1,180 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\playwright.config.ts",
+    "rootDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 55000,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls/evidence/FP-005-verified/infrastructure-1/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/TECQNIO/Projects/FailProof-AI/experiments/negative-controls",
+        "testIgnore": [],
+        "testMatch": [
+          "notes.spec.ts"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005-verified\\infrastructure-1\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls",
+        "snapshotDir": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls",
+        "testIgnore": [],
+        "testMatch": "notes.spec.ts",
+        "timeout": 20000,
+        "use": {
+          "browserName": "chromium",
+          "headless": true,
+          "storageState": {
+            "cookies": [],
+            "origins": []
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005-verified\\infrastructure-1\\playwright.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "notes.spec.ts",
+      "file": "notes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a deleted note stays absent after refresh",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1229,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:52461/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:52461/\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:52461/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:52461/\", waiting until \"load\"\u001b[22m\n\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:62:33",
+                    "location": {
+                      "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                      "column": 33,
+                      "line": 62
+                    },
+                    "snippet": " \u001b[90m 60 |\u001b[39m\n \u001b[90m 61 |\u001b[39m     phase \u001b[33m=\u001b[39m \u001b[32m'open Notes'\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 62 |\u001b[39m     \u001b[36mconst\u001b[39m response \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(url)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 63 |\u001b[39m     expect(response\u001b[33m?.\u001b[39mok()\u001b[33m,\u001b[39m \u001b[32m'Notes opens successfully'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 64 |\u001b[39m     \u001b[36mawait\u001b[39m expect(view)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m'data-ready'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'true'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 65 |\u001b[39m     \u001b[36mawait\u001b[39m expect(view\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'build-id'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(build)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                        "column": 33,
+                        "line": 62
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:52461/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:52461/\", waiting until \"load\"\u001b[22m\n\n\n  60 |\n  61 |     phase = 'open Notes';\n> 62 |     const response = await page.goto(url);\n     |                                 ^\n  63 |     expect(response?.ok(), 'Notes opens successfully').toBe(true);\n  64 |     await expect(view).toHaveAttribute('data-ready', 'true');\n  65 |     await expect(view.getByTestId('build-id')).toHaveText(build);\n    at C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts:62:33"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T11:13:05.061Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\evidence\\FP-005-verified\\infrastructure-1\\artifacts\\notes-a-deleted-note-stays-absent-after-refresh\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\TECQNIO\\Projects\\FailProof-AI\\experiments\\negative-controls\\notes.spec.ts",
+                    "column": 33,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "9ac91c6ddef81ae1436f-cbdcfb3a7c611661a5d8",
+          "file": "notes.spec.ts",
+          "line": 8,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T11:13:04.604Z",
+    "duration": 2107.874,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -83,3 +83,13 @@ The owner authorized an isolated feasibility prototype within Understand. The fi
 - Decision: Retain Playwright and TypeScript for deterministic regression verification.
 - Next action: Validate Failure DNA against misleading browser-level failures in FP-005.
 - Limitations: One synthetic bug validated. Competitive differentiation and CI/CD replay remain unproven.
+
+## FP-005 negative-control findings · 16 December 2026
+
+The owner authorized browser-level practical validation within Understand. FP-004 replayed successfully on the clean baseline. FP-005 retained its first and corrected batches with their own ledgers and hashes. [Usage record](codex-usage-log.md#fp-005--understand--16-december-2026) · [Results report](../docs/01-understand/negative-control-results.md)
+
+| Decision or proposal | Status | Basis |
+| --- | --- | --- |
+| Require measured symptom evidence and a corroborated named assertion before confirming the report. | Verified in the local Notes fixture · owner review pending | The revised rule returned all six expected categories in 18 attempts. A regression probe led to the stricter handling of multiple runner errors. All 17 classifier tests passed after the correction. [Corrected ledger](../experiments/negative-controls/evidence/FP-005-verified/comparison.json) |
+| Use the exit-code rule as an experimental reference for confirmation errors. | Verified on the same attempts · owner review pending | Both methods detected the three deliberately seeded bug attempts. Failure DNA withheld confirmation in all 15 negative controls and the naive rule withheld it in three. [Baseline comparison](../docs/01-understand/negative-control-results.md#comparison-with-an-exit-code-baseline) |
+| Continue within Understand under a **CONDITIONAL GO**. | Proposed · owner review pending | Independently replay FP-005 and inspect the misdirection and incomplete-evidence examples. With approval, try a clean CI replay and broaden the symptom coverage. Generalization, review effort and competitive differentiation remain open. [Replay instructions](../experiments/negative-controls/README.md#replay-locally) |

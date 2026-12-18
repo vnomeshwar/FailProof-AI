@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh (456ms)
+
+
+  1) experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ───
+
+    Error: notes-heading-is-visible
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      103 |     phase = 'heading assertion';
+      104 |     observation.headingVisible = await view.getByRole('heading', { name: 'Notes', exact: true }).isVisible();
+    > 105 |     expect(observation.headingVisible, checks.heading).toBe(true);
+          |                                                        ^
+      106 |   } catch (error) {
+      107 |     failure = error;
+      108 |     observation.failure = { phase, message: error instanceof Error ? error.message : String(error) };
+        at C:\Users\TECQNIO\Projects\FailProof-AI\experiments\negative-controls\notes.spec.ts:105:56
+
+    Error Context: experiments\negative-controls\evidence\FP-005\unrelated-ui-2\artifacts\notes-a-deleted-note-stays-absent-after-refresh\error-context.md
+
+  1 failed
+    experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ────

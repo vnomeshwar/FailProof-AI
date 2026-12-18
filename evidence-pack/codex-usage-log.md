@@ -146,3 +146,32 @@ the project development lifecycle.
 - **Actual outcome.** The completed comparison exited `0`. Build A failed the named assertion three times with one row returning after refresh. Build B passed three times with zero rows. Both builds started empty and completed the trigger on every rerun. Eight synthetic classifier probes passed. [Completed ledger](../experiments/feasibility/evidence/FP-004-repeat/comparison.json)
 - **Decision and lesson.** Conditional GO within Understand. A test result, runner exit and observed symptom each supply distinct evidence. Keep incomplete attempts and repair the harness before relying on a paired result.
 - **Human review and Git commit.** Human review and FP-004 model selection screenshot verification are pending. No commit or push was performed. The project remains in Understand.
+
+### FP-005 · Understand · 16 December 2026
+
+- **Prompt summary.** Validate Proof Before Confirmation against six controlled browser scenarios. Replay FP-004 before changes, score three fresh attempts per scenario, compare Failure DNA with a naive exit-code rule, keep the evidence and stop for human review.
+- **Owner-reported model and reasoning effort.** GPT-6.2 Sol with High reasoning, as stated in the FP-005 brief. Screenshot verification is pending. Sol was selected for repository coding and verification. High effort suited checking ambiguous evidence and keeping claims traceable to browser observations. The session supplied no comparison of model settings.
+- **Codex capabilities used.** Repository and Git inspection, TypeScript Playwright test authoring, deterministic classification, local Chromium execution, Node test execution, SHA-256 verification and screenshot inspection.
+- **Baseline and implementation.** Verified the clean baseline at `2bba16e` and replayed the six FP-004 attempts with the expected outcomes. Reused the Notes fixture and symptom rule in the new [negative-control experiment](../experiments/negative-controls/README.md). Added the [results report](../docs/01-understand/negative-control-results.md) and updated both evidence logs.
+- **Commands executed.** Ran `node ./experiments/feasibility/run-comparison.cjs`, `node ./experiments/negative-controls/run-comparison.cjs --record FP-005`, the focused Node regression probe and the full `node --test ./experiments/negative-controls/classify.test.cjs` suite. Ran `node ./experiments/negative-controls/run-comparison.cjs --record FP-005-verified` after the correction. Used Git diff and ignore checks and independently verified both manifests, every recorded result and the corrected source hashes.
+- **Failure and correction.** The first browser batch matched 18/18. A later probe showed that a second runner error left the first classifier willing to confirm a symptom. The correction required a sole corroborating assertion error and preserved the first batch. An inline inspection command hit PowerShell quoting and was rerun through Node stdin. [Initial ledger](../experiments/negative-controls/evidence/FP-005/comparison.json)
+- **Results.** The corrected batch matched 18/18 six-way classifications and confirmed 0/15 negative controls. The naive baseline got 6/18 binary decisions right and falsely confirmed 12/15 controls. The classifier suite passed 17/17 tests. Both batches retained real connection errors, raw Playwright reports, 15 screenshots each and verified SHA-256 manifests. [Corrected ledger](../experiments/negative-controls/evidence/FP-005-verified/comparison.json) · [Corrected manifest](../experiments/negative-controls/evidence/FP-005-verified/sha256.json)
+- **Human review and Git.** Conditional GO within Understand. Owner replay, screenshot verification and any later CI validation are pending. FP-005 has no Git commit. [Decision log](decision-log.md#fp-005-negative-control-findings--16-december-2026)
+### Human Verification — FP-005
+
+- Date: 2026-12-16
+- Execution: Manually initiated through VS Code terminal.
+- Classifier unit tests: 17/17 passed.
+- Browser classifications: 18/18 matched.
+- Genuine bug detection: 3/3.
+- Negative-control rejection: 15/15.
+- False bug confirmations: 0.
+- Source fingerprints stable: true.
+- Final runner exit code: 0.
+- Human verification: Passed.
+- Clean CI validation: Pending.
+
+Evidence:
+- [Human unit tests](screenshots/FP-005-human-unit-tests.webp)
+- [Human browser replay](screenshots/FP-005-human-replay.webp)
+- [Human replay ledger](FP-005-human-replay.json)

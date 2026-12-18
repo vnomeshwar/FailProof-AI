@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+  x  1 experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh (228ms)
+
+
+  1) experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ───
+
+    Error: reset-control-is-available
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     phase = 'starting conditions';
+      69 |     observation.starting.resetControl = await reset.isVisible();
+    > 70 |     expect(observation.starting.resetControl, checks.resetControl).toBe(true);
+         |                                                                    ^
+      71 |     await reset.click();
+      72 |     observation.starting.notesAfterReset = await rows.count();
+      73 |     expect(observation.starting.notesAfterReset, checks.emptyList).toBe(0);
+        at C:\Users\TECQNIO\Projects\FailProof-AI\experiments\negative-controls\notes.spec.ts:70:68
+
+    Error Context: experiments\negative-controls\evidence\FP-005-verified\missing-prerequisite-2\artifacts\notes-a-deleted-note-stays-absent-after-refresh\error-context.md
+
+  1 failed
+    experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh ────

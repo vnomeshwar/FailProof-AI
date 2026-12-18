@@ -1,0 +1,29 @@
+{
+  "browserVersion": "159.0.8154.6",
+  "readiness": {
+    "initial": false,
+    "afterReload": false
+  },
+  "starting": {
+    "freshStorage": true,
+    "resetControl": null,
+    "notesAfterReset": null
+  },
+  "trigger": {
+    "created": false,
+    "disappearedBeforeReload": false,
+    "reloaded": false
+  },
+  "symptom": {
+    "name": "deleted-note-remains-absent-after-refresh",
+    "expectedCount": 0,
+    "observedCount": null,
+    "result": "not reached"
+  },
+  "headingVisible": null,
+  "failure": {
+    "phase": "open Notes",
+    "message": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:52461/\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:52461/\", waiting until \"load\"\u001b[22m\n"
+  },
+  "screenshotError": null
+}

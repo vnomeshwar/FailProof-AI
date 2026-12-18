@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 experiments\negative-controls\notes.spec.ts:8:1 › a deleted note stays absent after refresh (436ms)
+
+  1 passed (1.3s)
