@@ -96,9 +96,17 @@ The owner authorized browser-level practical validation within Understand. FP-00
 
 ## FP-006 CI validation · 18 December 2026
 
+These decisions record the state at the end of FP-006. FP-007 records hosted validation and closure. [FP-007 decision](#fp-007-stage-1-closure)
+
 | Decision | Status and basis |
 | --- | --- |
 | Run the existing fixture and classifier checks on GitHub-hosted Ubuntu 24.04 with Node 26 LTS, the npm lockfile and Playwright-managed Chromium. | Workflow prepared and linted. Local Node 26 replay passed. Hosted execution and artifact upload are pending. [CI validation](../docs/01-understand/ci-validation.md) |
 | Require complete run evidence as well as classification agreement. | The batch exit gates require raw reports, observations and applicable screenshots. The FP-005 infrastructure case still records a real connection failure and its report. The deliberate omission case must reach its intended checkpoint. Assertions and historical ledgers are preserved. |
 | Retain hosted artifacts for 14 days and preserve the historical evidence. | Fresh outputs go to ignored paths. Use the artifact and its run URL to review the ledgers, screenshots, diagnostics and fingerprints. |
 | Keep the MVP centered on one controlled, human-reviewed Chromium regression workflow. | **CONDITIONAL GO** for hosted validation. Close Understand after a green run and owner approval. User demand, competitor trials, the full Passport and broader reliability remain open. [Closure report](../docs/01-understand/stage-closure-report.md) |
+
+## FP-007 Stage 1 closure
+
+**Owner decision · 18 December 2026.** Understand is complete for the controlled MVP scope of one app, two known builds, Chromium, synthetic resettable data and a human-reviewed Playwright regression workflow. The owner accepted FP-006’s hosted validation. The supplied screenshots show a passing PR check and merge, and local Git confirms merge commit `4bb3b4b`. The detailed hosted metrics and duration are owner-reported. [Pull Request #1](https://github.com/vnomeshwar/FailProof-AI/pull/1) · [Hosted evidence and results](../docs/01-understand/ci-validation.md#hosted-validation-and-approval)
+
+Real-world generalization, user demand and competitive differentiation remain open. Stage 2 remains unstarted. [Closure report](../docs/01-understand/stage-closure-report.md)

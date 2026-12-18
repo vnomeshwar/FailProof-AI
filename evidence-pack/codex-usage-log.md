@@ -172,8 +172,8 @@ the project development lifecycle.
 - Clean CI validation: Pending.
 
 Evidence:
-- [Human unit tests](screenshots/FP-005-human-unit-tests.webp)
-- [Human browser replay](screenshots/FP-005-human-replay.webp)
+- [Human unit tests](screenshots/FP-005-human-unit-tests.png)
+- [Human browser replay](screenshots/FP-005-human-replay.png)
 - [Human replay ledger](FP-005-human-replay.json)
 
 ### FP-006 · Understand · 18 December 2026
@@ -184,4 +184,11 @@ Evidence:
 - **Baseline and files.** Clean `main` at `42fc2c7`, matching local `origin/main`. Created `.github/workflows/ci.yml`, `docs/01-understand/ci-validation.md` and `docs/01-understand/stage-closure-report.md`. Updated both experiment `run-comparison.cjs` files and the evidence-pack README, usage log and decision log.
 - **Commands and results.** `npm.cmd ci --offline` succeeded in 1.54 s. The classifier suite passed 17/17 in 0.25 s. The final browser replay completed FP-004 with 6/6 expected outcomes in 11.50 s and FP-005 with 18/18 matches in 39.51 s, zero false confirmations and stable source fingerprints. All three test commands exited `0`. The isolated missing-screenshot probe exited `1` as expected in 36.02 s. `actionlint -no-color .github/workflows/ci.yml` exited `0` in 0.10 s. Bash syntax and the workflow's exact unit-test step passed. Git diff and ignore checks, report and fingerprint verification, historical manifest verification and a credential-pattern scan passed. [Commands and run IDs](../docs/01-understand/ci-validation.md#local-results)
 - **Errors, corrections and limits.** The validator download required network approval. The Windows download first treated the checksum response as inline content. Reading the published checksum from a file verified the archive, and switching to `-no-color` fixed the lint command. Tightened both browser runner exit gates after finding that classification agreement alone could accept missing evidence in a deliberately inconclusive FP-005 case. [CI validation](../docs/01-understand/ci-validation.md#workflow-and-gates)
-- **Human approval and Git.** Prior owner replays are recorded. The FP-005 human screenshots are stored as PNG files. FP-006 hosted CI, hosted artifact review and closure approval are pending. No commit or push was performed, and the project remains in Understand. [FP-005 human unit tests](screenshots/FP-005-human-unit-tests.png) · [FP-005 human browser replay](screenshots/FP-005-human-replay.png) · [Closure report](../docs/01-understand/stage-closure-report.md)
+- **Human approval and Git.** At the end of FP-006, hosted CI and closure approval were pending. No commit or push was performed during that session. The subsequent hosted outcome and approval are recorded in FP-007. [FP-007 record](#fp-007--understand--final-closure)
+
+### FP-007 · Understand · Final closure
+
+- **Brief and setting.** Record the hosted result and owner approval for the controlled MVP. The owner reported GPT-6.2 Sol with Medium reasoning. Medium effort fit the focused Git, screenshot and cross-reference checks.
+- **Independent inspection.** `git status`, `git log` and `git rev-list --left-right --count main...origin/main` confirmed merge commit `4bb3b4b` and zero divergence from the tracking ref. The supplied screenshots show a successful PR check and the merge. GitHub’s run details were unavailable for direct inspection. [Pull Request #1](https://github.com/vnomeshwar/FailProof-AI/pull/1) · [Passed check screenshot](screenshots/FP-006-github-checks-passed.png) · [Merge screenshot](screenshots/FP-006-pull-request-merged.png)
+- **Owner report and approval.** The owner reported 17/17 classifier tests, 3/3 bug reproductions, 3/3 fix verifications, 18/18 classifications, zero false confirmations, stable fingerprints and 1 min 35 s on GitHub Actions. The owner approved closure of Stage 1 for the controlled MVP. [Hosted results](../docs/01-understand/ci-validation.md#hosted-validation-and-approval)
+- **Changes and verification.** Updated the CI validation, stage closure, evidence index and both logs. Checked status wording and relative links, including the two new screenshots and the corrected FP-005 PNG references. `git diff --check` passed. FP-007 was documentation-only and Stage 2 remains unstarted. [Closure report](../docs/01-understand/stage-closure-report.md)

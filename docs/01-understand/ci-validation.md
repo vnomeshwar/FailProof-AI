@@ -1,10 +1,27 @@
 # FP-006 CI validation
 
-18 December 2026 · Understand · **Local validation passed. Hosted validation pending.**
+18 December 2026 · Understand · **Hosted check passed. Stage 1 complete for the approved controlled MVP scope.**
+
+## Hosted validation and approval
+
+**Independently inspected in FP-007.** The supplied checks screenshot shows **Understand validation / validate (pull_request)** succeeded on PR #1, with PR head `61b697d` visible. The supplied merge screenshot shows the PR was merged into `main` as `4bb3b4b`. The local Git history confirms the merge, and `main` and `origin/main` pointed to `4bb3b4b` at inspection. GitHub’s run page and raw hosted artifacts were unavailable for independent inspection. The direct run URL could not be recovered from the available evidence. [Pull Request #1](https://github.com/vnomeshwar/FailProof-AI/pull/1) · [Passed check screenshot](../../evidence-pack/screenshots/FP-006-github-checks-passed.png) · [Merge screenshot](../../evidence-pack/screenshots/FP-006-pull-request-merged.png)
+
+**Owner-reported hosted results.** The pull-request screenshot confirms the overall pass. The detailed counts, fingerprints and exact elapsed time below come from the owner.
+
+| Check | Hosted result |
+| --- | --- |
+| Classifier unit tests | 17/17 passed |
+| Bug reproduction and fix verification | 3/3 reproductions and 3/3 fix verifications |
+| Six-way classification | 18/18 matched |
+| False bug confirmations | 0 |
+| Source fingerprints | Stable |
+| GitHub Actions duration | 1 min 35 s |
+
+The owner accepted the hosted validation and approved Understand closure in FP-007 for the controlled MVP scope. [Stage closure report](stage-closure-report.md) · [Decision log](../../evidence-pack/decision-log.md#fp-007-stage-1-closure)
 
 ## Repository audit
 
-The session began with a clean `main` at `42fc2c7`, matching the local `origin/main` tracking ref. The four commits cover initial research, competitor analysis, FP-004 feasibility and FP-005 negative controls. There were no GitHub Actions workflows. The root npm manifest and lockfile supply Playwright `1.65.2`. The npm `test` script is a placeholder, so CI calls the documented Node and browser runner entry points directly. Generated `test-results/` directories are ignored. The tracked evidence directories hold the earlier batches and human replays. [FP-004 replay](../../experiments/feasibility/README.md) · [FP-005 replay](../../experiments/negative-controls/README.md)
+FP-006 began with a clean `main` at `42fc2c7`, matching the local `origin/main` tracking ref. The four commits cover initial research, competitor analysis, FP-004 feasibility and FP-005 negative controls. There were no GitHub Actions workflows. The root npm manifest and lockfile supply Playwright `1.65.2`. The npm `test` script is a placeholder, so CI calls the documented Node and browser runner entry points directly. Generated `test-results/` directories are ignored. The tracked evidence directories hold the earlier batches and human replays. [FP-004 replay](../../experiments/feasibility/README.md) · [FP-005 replay](../../experiments/negative-controls/README.md)
 
 ## Workflow and gates
 
@@ -41,11 +58,9 @@ The final FP-004 batch is `2026-12-18T08-19-12.039Z` and FP-005 is `2026-12-18T0
 
 For the missing-evidence probe, a copy under `test-results/fp-006-missing-evidence-4e88ac9f/` changed only the screenshot guard to `observation.readiness.initial && !omitCount`. Running `node ./test-results/fp-006-missing-evidence-4e88ac9f/experiments/negative-controls/run-comparison.cjs` produced the expected failure and left a complete ledger of that probe.
 
-For the first actionlint download, sandbox networking blocked the request. The allowed download succeeded, then PowerShell's checksum response handling required reading the manifest from a file. Checksum verification succeeded before execution. Replacing `-color never` with `-no-color` enabled the validator to run. Git Bash syntax-checked all five workflow command blocks and ran the exact unit-test step successfully with `pipefail`. The Windows replay used installed Chromium. The Ubuntu installation and hosted artifact upload await a GitHub Actions run. [Actionlint release](https://github.com/rhysd/actionlint/releases/tag/v1.7.12)
+For the first actionlint download, sandbox networking blocked the request. The allowed download succeeded, then PowerShell's checksum response handling required reading the manifest from a file. Checksum verification succeeded before execution. Replacing `-color never` with `-no-color` enabled the validator to run. Git Bash syntax-checked all five workflow command blocks and ran the exact unit-test step successfully with `pipefail`. The Windows replay used installed Chromium. [Actionlint release](https://github.com/rhysd/actionlint/releases/tag/v1.7.12)
 
 ## Verify the hosted run
 
-1. After reviewing the changes, push the approved commits and open a pull request to `main`. Open **Actions → Understand validation** and select the run for that pull request. A push to `main` also triggers a run. Manual dispatch becomes available after the workflow is on the default branch. [Manual workflow runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
-2. Check the job completed successfully on Ubuntu, and review the unit-test step and both comparison steps. Download `understand-validation-1` for the first attempt, or the matching artifact for a rerun.
-3. Check `classifier.tap` and both `comparison.json` files against the gates above. For FP-005 confirm `sourceFingerprints.stableAtBatchEnd` is `true`, `metrics.sixWay.correct` is `18` and `metrics.failureDna.falseBugConfirmations` is `0`. Open sample native reports and screenshots and verify `sha256.json` against the extracted FP-005 batch. Use the historical manifest verification command with `$batch` set to the downloaded batch's path. [Manifest verification](../../experiments/negative-controls/README.md#read-and-verify-the-evidence)
-4. Record the run URL, checked-out commit SHA, result and reviewer decision in the evidence pack. Keep Understand open until the owner approves closure after reviewing a successful hosted run.
+1. Open **Understand validation** from PR #1’s checks or the repository’s **Actions** tab. From the job, copy the workflow run URL and download `understand-validation-1` for the first attempt or the corresponding artifact for a rerun. [Pull Request #1](https://github.com/vnomeshwar/FailProof-AI/pull/1)
+2. Compare `classifier.tap` and both `comparison.json` files with the gates above. Verify the extracted FP-005 batch against `sha256.json` by setting `$batch` to the batch directory. [Manifest verification](../../experiments/negative-controls/README.md#read-and-verify-the-evidence)
