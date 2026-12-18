@@ -1,0 +1,82 @@
+name: Understand validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 26 LTS
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+
+      - name: Install locked npm dependencies
+        id: dependencies
+        timeout-minutes: 5
+        run: |
+          mkdir -p test-results/fp-006
+          npm ci 2>&1 | tee test-results/fp-006/npm-ci.log
+
+      - name: Run FP-005 classifier unit tests
+        timeout-minutes: 2
+        run: |
+          node --test --test-reporter=tap ./experiments/negative-controls/classify.test.cjs \
+            | tee test-results/fp-006/classifier.tap
+          if ! awk '/^# pass [0-9]+$/ { passed = $3 } END { exit !(passed >= 17) }' test-results/fp-006/classifier.tap; then
+            echo 'Expected at least 17 passing classifier tests.' >&2
+            exit 1
+          fi
+
+      - name: Install Chromium and Ubuntu system dependencies
+        id: chromium
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        timeout-minutes: 10
+        run: |
+          node ./node_modules/@playwright/test/cli.js install --with-deps chromium 2>&1 \
+            | tee test-results/fp-006/chromium-install.log
+
+      - name: Run FP-004 feasibility comparison
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 8
+        run: |
+          node ./experiments/feasibility/run-comparison.cjs 2>&1 | tee test-results/fp-006/fp-004.log
+
+      - name: Run FP-005 negative-control comparison
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        timeout-minutes: 20
+        run: |
+          node ./experiments/negative-controls/run-comparison.cjs 2>&1 | tee test-results/fp-006/fp-005.log
+
+      - name: Upload validation evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        timeout-minutes: 4
+        with:
+          name: understand-validation-${{ github.run_attempt }}
+          path: |
+            test-results/fp-006/
+            experiments/feasibility/test-results/
+            experiments/negative-controls/test-results/
+          # Include Playwright's .last-run.json files covered by the FP-005 manifest.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
