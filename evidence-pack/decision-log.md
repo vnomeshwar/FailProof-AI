@@ -110,3 +110,27 @@ These decisions record the state at the end of FP-006. FP-007 records hosted val
 **Owner decision · 18 December 2026.** Understand is complete for the controlled MVP scope of one app, two known builds, Chromium, synthetic resettable data and a human-reviewed Playwright regression workflow. The owner accepted FP-006’s hosted validation. The supplied screenshots show a passing PR check and merge, and local Git confirms merge commit `4bb3b4b`. The detailed hosted metrics and duration are owner-reported. [Pull Request #1](https://github.com/vnomeshwar/FailProof-AI/pull/1) · [Hosted evidence and results](../docs/01-understand/ci-validation.md#hosted-validation-and-approval)
 
 Real-world generalization, user demand and competitive differentiation remain open. Stage 2 remains unstarted. [Closure report](../docs/01-understand/stage-closure-report.md)
+
+## FP-008 Plan and Design recommendations
+
+These were recommendations at the end of FP-008. FP-009 records the owner’s subsequent approval and safeguards. [FP-009 closure](#fp-009-plan-and-design-closure)
+
+| Proposed decision | Rationale and open check |
+| --- | --- |
+| Use one TypeScript/Node application with Playwright child workers and local JSON/evidence files. | Reuse the validated Node fixture, classifier, tests and CI conventions. Check Chromium sandbox support and cleanup on the supported development and CI hosts early. [Architecture](../docs/03-design/system-architecture.md) |
+| Use live OpenAI Structured Outputs for intake and an explicitly selected deterministic Notes fallback. | Keep proposal origin visible, validate before approval and keep browser execution model-free. Verify provider access with synthetic input during Build. [Technical design](../docs/03-design/technical-design.md) |
+| Bind approval, both builds, every verdict and the export to one immutable test package. | Reuse the FP-005 negative controls and require observable proof plus hashes. Keep the comparison inconclusive when evidence is missing or contradictory. [Failure DNA and Passport](../docs/03-design/failure-dna-and-passport.md) |
+| Deliver one reviewed end-to-end case and keep competitive claims provisional. | Plan and Design documents are complete for review. **CONDITIONAL GO** for Build after owner approval of the proposed architecture and explicit authorization. User demand, real-world generalization, comparative review effort and official competition requirements remain unverified. [Acceptance](../docs/02-plan/acceptance-criteria.md) · [Roadmap](../docs/02-plan/implementation-roadmap.md) |
+
+## FP-009 Plan and Design closure
+
+**Owner decision · 18 December 2026.** Plan and Design are closed for the controlled MVP. This approval covers the decisions below. Build remains unstarted and requires explicit authorization.
+
+| Approved decision | Safeguard or condition |
+| --- | --- |
+| Retain all seven P0 features, reuse FP-004, FP-005 and FP-006, and use TypeScript, Node.js, Playwright, Chromium, a static same-origin UI and local JSON storage. | Preserve historical evidence. Keep product claims within the controlled Notes fixture. Universal website support and competitive superiority remain unverified. |
+| Keep live AI intake separate from deterministic demo mode and require human approval before execution. | Verify actual runtime model availability and API project access during Build using a synthetic request. Codex access does not establish API entitlement. A demo run leaves the live P0 check open. |
+| Make Failure DNA and Bug Proof Passport the core of evidence-based classification and identical-package regression verification. | Tie verdicts to observed evidence and approval. Hash checks establish byte integrity against recorded digests. Authenticity depends on trusted run provenance. |
+| Deliver a locally runnable application and standalone CI-ready regression package in three larger vertical slices. | Prioritize P0, defer optional features and retain every acceptance criterion. Preserve the **42–58 h** original engineering estimate and track actual Build time separately. |
+
+[Approved scope](../docs/02-plan/mvp-scope-and-backlog.md) · [Architecture](../docs/03-design/system-architecture.md) · [Release gates](../docs/02-plan/acceptance-criteria.md) · [Build readiness report](../docs/03-design/build-readiness-report.md)
