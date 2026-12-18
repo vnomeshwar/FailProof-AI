@@ -1,6 +1,6 @@
 const { spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
-const { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } = require('node:fs');
+const { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } = require('node:fs');
 const { dirname, join, relative, resolve } = require('node:path');
 const dna = require('./failure-dna.json');
 const { builds, host } = require('./server.cjs');
@@ -72,7 +72,8 @@ function runAttempt(runDir, build, attemptNumber, testSha256) {
     : undefined;
   const observationPath = artifactDir && join(artifacts, artifactDir, 'observation.json');
   const observation = observationPath ? readJson(observationPath) : null;
-  const evidencePath = path => path && existsSync(path) ? relative(runDir, path).split('\\').join('/') : null;
+  const evidencePath = path => path && statSync(path, { throwIfNoEntry: false })?.size > 0
+    ? relative(runDir, path).split('\\').join('/') : null;
   const screenshot = evidencePath(observation?.screenshot);
   const errors = [
     ...(report?.errors.map(error => error.message) ?? []),
@@ -149,10 +150,17 @@ function main() {
       console.log(`${result.id}: ${result.classification} (${result.wallDurationMs} ms, exit ${result.exitCode})`);
     }
   }
-  const verified = comparison.attempts.every(({ targetBuild, classification }) => {
-    const expected = targetBuild === 'build-A' ? 'reported symptom observed' : 'expected behavior observed';
-    return classification === expected;
+  const expectedByBuild = {
+    'build-A': 'reported symptom observed',
+    'build-B': 'expected behavior observed',
+  };
+  const expectedAttempts = Object.entries(expectedByBuild).every(([build, expected]) => {
+    const attempts = comparison.attempts.filter(attempt => attempt.targetBuild === build);
+    return attempts.length === attemptsPerBuild && attempts.every(({ classification, evidence }) =>
+      classification === expected && evidence.observation && evidence.playwrightReport && evidence.screenshot);
   });
+  const verified = expectedAttempts && comparison.attempts.length === Object.keys(expectedByBuild).length * attemptsPerBuild;
+  if (!verified) console.error('FP-004 has an unexpected outcome or missing required evidence. See comparison.json.');
   process.exitCode = verified ? 0 : 1;
 }
 

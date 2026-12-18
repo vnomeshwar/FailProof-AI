@@ -1,11 +1,12 @@
 const { spawnSync } = require('node:child_process');
 const { createHash, randomUUID } = require('node:crypto');
-const { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } = require('node:fs');
+const { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } = require('node:fs');
 const { dirname, join, relative, resolve } = require('node:path');
 const { classify, parseJson } = require('./classify.cjs');
 const scenarios = require('./scenarios.cjs');
 
 const repetitions = 3;
+const expectedScenarioCount = 6;
 const root = resolve(__dirname, '../..');
 const cli = join(dirname(require.resolve('@playwright/test/package.json')), 'cli.js');
 const positive = 'reported symptom observed';
@@ -66,12 +67,20 @@ function runAttempt(batch, scenario, repetition) {
     errors,
   };
   const observationJson = readTextIfPresent(join(directory, 'observation.json'));
-  const screenshotAvailable = existsSync(join(directory, 'notes.png'));
+  const screenshotAvailable = (statSync(join(directory, 'notes.png'), { throwIfNoEntry: false })?.size ?? 0) > 0;
   const actual = classify({ observationJson, runner, screenshotAvailable });
   const observation = parseJson(observationJson);
   const pathIfPresent = (name, present) => present ? `${id}/${name}` : null;
+  const expectedExit = expected === 'expected behavior observed' ? 0 : 1;
+  const expectedStatus = expectedExit === 0 ? 'passed' : 'failed';
+  const requiredEvidencePresent = Boolean(observation?.browserVersion && errors &&
+    runner.exitCode === expectedExit && runner.status === expectedStatus && !runner.processError &&
+    (fixture.stopServer || screenshotAvailable));
+  const intendedOmissionObserved = !fixture.omitCount || (actual.triggerStatus === 'completed' &&
+    observation?.symptom?.observedCount === null && observation.failure?.phase === 'capture observation');
   return {
     id, scenarioId, repetition, expected, ...actual, startedAt, wallDurationMs,
+    requiredEvidencePresent, intendedOmissionObserved,
     testDurationMs: result?.duration ?? null,
     runner,
     browserVersion: observation?.browserVersion ?? null,
@@ -140,6 +149,9 @@ function main(args) {
       const attempt = runAttempt(batch, scenario, repetition);
       attempts.push(attempt);
       console.log(`${attempt.id}: ${attempt.classification} (exit ${attempt.runner.exitCode}, ${attempt.wallDurationMs} ms)`);
+      if (!attempt.requiredEvidencePresent || !attempt.intendedOmissionObserved) {
+        console.error(`${attempt.id}: missing required evidence or the intended observation checkpoint.`);
+      }
     }
   }
 
@@ -162,7 +174,10 @@ function main(args) {
   writeJson(join(batch, 'comparison.json'), ledger);
   writeJson(join(batch, 'sha256.json'), Object.fromEntries(collectHashes(batch)));
   console.log(`Six-way agreement: ${correct}/${attempts.length}. Source fingerprints stable: ${sourceStable}.`);
-  process.exitCode = sourceStable && correct === attempts.length ? 0 : 1;
+  const complete = attempts.length === expectedScenarioCount * repetitions &&
+    attempts.every(attempt => attempt.requiredEvidencePresent && attempt.intendedOmissionObserved);
+  process.exitCode = complete && sourceStable && correct === attempts.length &&
+    ledger.metrics.failureDna.falseBugConfirmations === 0 ? 0 : 1;
 }
 
 main(process.argv.slice(2));
